@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>광주·전남 지원사업 공고</title>
+<style>
+:root{--bg:#f3f6f5;--paper:#fff;--ink:#14231f;--sub:#51625d;--line:#d6dfdc;--soft:#e8eeec;--key:#0b5d4b;--on-key:#fff;--gj:#9a3b12;--gj-bg:#fbe9df;--jn:#0b5d4b;--jn-bg:#dcefe8;--co:#3d4a7a;--co-bg:#e5e8f5;--hot:#b3261e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101715;--paper:#18211e;--ink:#e8efec;--sub:#a3b3ad;--line:#2f3c38;--soft:#24302c;--key:#6cc9ae;--on-key:#0c1a16;--gj:#f2a981;--gj-bg:#3b2419;--jn:#7fd3ba;--jn-bg:#17372e;--co:#b0bcf0;--co-bg:#272d48;--hot:#ff9a90;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header.wrap{padding-top:32px;padding-bottom:20px}
+h1{margin:0;font-size:30px;line-height:1.25;letter-spacing:-.03em}
+.lead{margin:6px 0 0;color:var(--sub)}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:64px}
+aside{position:sticky;top:16px;display:grid;gap:20px}
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.seg{display:flex;background:var(--soft);border-radius:8px;padding:3px}
+.seg button{flex:1;border:0;background:none;border-radius:6px;min-height:36px;padding:0 12px;color:var(--sub);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700}
+.month{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px;font-weight:700}
+.month button{width:40px;height:40px;border:0;background:none;border-radius:8px;font-size:20px}
+.month button:hover,.day:enabled:hover{background:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.dow{font-size:13px;color:var(--sub);padding:4px 0}
+.day{border:0;background:none;border-radius:8px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;color:var(--sub);font-variant-numeric:tabular-nums}
+.day:disabled{cursor:default}
+.day:enabled{color:var(--ink);font-weight:700}
+.day small{font-size:12px;color:var(--key);min-height:14px}
+.day.today{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.day[aria-pressed=true]{background:var(--key);color:var(--on-key)}.day[aria-pressed=true] small{color:inherit}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+.tools{display:grid;gap:12px;margin-bottom:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 240px}
+.row input,.row select{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:0 12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:36px;padding:0 13px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}
+.count b{font-size:18px}
+.reset{border:0;background:none;color:var(--key);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.group{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;border-top:2px solid var(--ink);padding:14px 0 26px}
+.when{position:sticky;top:12px;align-self:start}
+.when strong{display:block;font-size:22px;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.when span{display:block;font-size:14px;color:var(--sub)}
+.when .left{font-weight:700;color:var(--key);margin-top:4px}.when .hot{color:var(--hot)}
+article{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+article:last-child{margin:0;padding:0;border:0}
+article h3{margin:4px 0 8px;font-size:18px;line-height:1.4;letter-spacing:-.015em}
+article h3 a{color:inherit;text-decoration:none}article h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--sub)}
+.reg{border-radius:4px;padding:1px 7px;font-weight:700;font-size:13px}
+.r광주권{color:var(--gj);background:var(--gj-bg)}.r전남권{color:var(--jn);background:var(--jn-bg)}.r전국{color:var(--ink);background:var(--soft)}.r공통{color:var(--co);background:var(--co-bg)}
+dl{display:grid;grid-template-columns:68px minmax(0,1fr);gap:3px 10px;margin:0;font-size:15px}
+dt{color:var(--sub)}dd{margin:0}.na{color:var(--sub)}
+.empty{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:36px 20px;text-align:center}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--sub)}footer p{margin:0 0 4px}
+@media(max-width:860px){header.wrap{padding-top:22px;padding-bottom:16px}h1{font-size:25px}.layout{grid-template-columns:minmax(0,1fr);gap:20px}aside{position:static}
+.group{grid-template-columns:minmax(0,1fr);gap:12px}.when{position:static;display:flex;align-items:baseline;gap:8px}.when .left{margin:0}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:3px 20px}.chip{flex:none;min-height:40px}.row input{flex-basis:100%}.row select{flex:1}}
+</style>
+</head>
+<body>
+<header class="wrap"><h1>광주·전남 지원사업 공고</h1><p class="lead" id="lead"></p></header>
+<div class="wrap layout">
+<aside>
+  <section class="cal" aria-label="공고 달력">
+    <div class="seg" id="calMode"><button data-v="end">마감일</button><button data-v="posted">공고일</button></div>
+    <div class="month"><button id="prev" aria-label="이전 달">‹</button><span id="month" aria-live="polite"></span><button id="next" aria-label="다음 달">›</button></div>
+    <div class="days" id="days"></div>
+    <p class="note" id="calNote"></p>
+  </section>
+</aside>
+<main>
+  <div class="tools">
+    <div class="row"><input id="q" type="search" placeholder="사업명, 시군, 지원내용 검색" aria-label="검색">
+      <select id="org" aria-label="기관"><option value="">전체 기관</option></select>
+      <select id="sort" aria-label="정렬"><option value="end">마감 빠른 순</option><option value="posted">최근 공고 순</option></select></div>
+    <div class="row"><div class="seg" id="region" role="group" aria-label="지역"></div><div class="seg" id="status" role="group" aria-label="접수 상태"></div></div>
+    <div class="chips" id="fields" role="group" aria-label="분야"></div>
+  </div>
+  <div class="count"><b id="count" aria-live="polite"></b><button class="reset" id="reset" hidden>조건 초기화</button></div>
+  <div id="list"></div>
+</main>
+</div>
+<footer><div class="wrap"><p id="updated"></p><p>마감 시각과 세부 자격은 반드시 공고 원문에서 확인하세요.</p><p>수집처: 광주테크노파크, 전남테크노파크, 전남정보문화산업진흥원, 전남바이오진흥원, 기업마당(전남광주), K-Startup(전남광주), IRIS</p></div></footer>
+<script>window.GRANTS = {
+    "updated":  "2026-12-28 13:49",
+    "items":  [
+                  {
+                      "id":  "gjtp-2281",
+                      "title":  "광주청년창업지원센터 입주스타트업(21기) 모집 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2281",
+                      "posted":  "2026-12-24",
+                      "start":  "2026-12-24",
+                      "end":  "2027-01-13",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "",
+                      "content":  "광주청년창업지원센터 입주 스타트업(21기) 모집"
+                  },
+                  {
+                      "id":  "gjtp-2280",
+                      "title":  "「2026년 AI융합 지능형 농업 생태계 구축 사업」 AI융합 플랫폼 서비스 발굴 수요조사(연장)",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2280",
+                      "posted":  "2026-12-15",
+                      "start":  "2026-12-15",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "수요조사"
+                                 ],
+                      "target":  "",
+                      "content":  "AI 서비스 플랫폼과 연계한 기업 활용지원 서비스 발굴 수요조사(연장)"
+                  },
+                  {
+                      "id":  "gjtp-2279",
+                      "title":  "2027년 스마트공장 구축지원사업 모집공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2279",
+                      "posted":  "2026-12-07",
+                      "start":  "2026-12-07",
+                      "end":  "2027-01-06",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "스마트공장을 구축하려는 중소기업",
+                      "content":  "디지털·AI 기술을 적용한 제조현장 맞춤형 스마트공장 구축 지원"
+                  },
+                  {
+                      "id":  "gjtp-2277",
+                      "title":  "2026년 반도체 첨단패키징 실증센터 구축사업 기업지원 수혜기업 4차 모집공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2277",
+                      "posted":  "2026-11-26",
+                      "start":  "2026-11-26",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "인증·시험"
+                                 ],
+                      "target":  "반도체 패키징 관련 기업",
+                      "content":  "설계·개발·검증·인증·사업화까지 단계별 전주기 지원"
+                  },
+                  {
+                      "id":  "gjtp-2276",
+                      "title":  "「전남광주통합특별시 에너지산업융복합단지 종합지원센터」2026년도 입주기업 상시모집 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "공통",
+                      "area":  "광주·전남",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2276",
+                      "posted":  "2026-11-24",
+                      "start":  "2026-11-24",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "에너지 관련 기업",
+                      "content":  "에너지산업융복합단지 종합지원센터 2026년도 입주기업 상시모집"
+                  },
+                  {
+                      "id":  "gjtp-2158",
+                      "title":  "2026년 지역 중대재해 예방 사각지대 해소사업 『광주광역시 소규모 밀착 안전망 구축사업』 참여기업 모집 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2158",
+                      "posted":  "2026-04-01",
+                      "start":  "2026-04-01",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "컨설팅"
+                                 ],
+                      "target":  "",
+                      "content":  "소규모 사업장 중대재해 예방을 위한 밀착 안전망 구축사업 참여기업 모집(제조·건설 신청서 구분)"
+                  },
+                  {
+                      "id":  "gjtp-2154",
+                      "title":  "2026년 광주광역시 스마트공장 지원계획 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2154",
+                      "posted":  "2026-05-01",
+                      "start":  "2026-05-01",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "",
+                      "content":  "2026년 광주 스마트공장 지원계획 공고"
+                  },
+                  {
+                      "id":  "gjtp-2141",
+                      "title":  "2026년 광주 북구 4차 산업 융합 미니클러스터 운영사업 제8기 신규 회원사 모집",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주 북구",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2141",
+                      "posted":  "2026-04-21",
+                      "start":  "2026-04-21",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "네트워크"
+                                 ],
+                      "target":  "북구 지역 4차 산업 업종(AI, AR/VR, 드론, 3D프린팅 등) 중소기업",
+                      "content":  "융합 미니클러스터 제8기 신규 회원사 모집, 회원사 사업화 지원"
+                  },
+                  {
+                      "id":  "gjtp-2140",
+                      "title":  "「고용이음 패키지 지원」 사업 참여기업(참여자) 모집 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2140",
+                      "posted":  "2026-04-06",
+                      "start":  "2026-04-06",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "고용이음 패키지 지원사업 참여기업·참여자 모집"
+                  },
+                  {
+                      "id":  "gjtp-2139",
+                      "title":  "｢융복합 가전산업 고용 안착 활성화 지원｣ 사업 참여기업(참여자) 모집 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2139",
+                      "posted":  "2026-04-06",
+                      "start":  "2026-04-06",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "융복합 가전산업 고용 안착 활성화 지원사업 참여기업·참여자 모집"
+                  },
+                  {
+                      "id":  "gjtp-2126",
+                      "title":  "2026년도 고령친화산업지원센터 인큐베이션센터 입주 기업 및 예비 창업자 모집",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2126",
+                      "posted":  "2026-04-09",
+                      "start":  "2026-04-09",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "입주 희망 기업, 예비 창업자",
+                      "content":  "고령친화산업지원센터 인큐베이션센터 입주 모집"
+                  },
+                  {
+                      "id":  "gjtp-2103",
+                      "title":  "위기지역 소재기업 한국은행 C2자금 지원대상 확인서 발급 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2103",
+                      "posted":  "2026-03-24",
+                      "start":  "2026-03-24",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "위기지역·중소기업 밀집지역 소재 기업",
+                      "content":  "한국은행 C2자금 지원대상 확인서 발급. 해당 밀집지역 여부는 신청 전 담당자 확인 필요"
+                  },
+                  {
+                      "id":  "gjtp-2090",
+                      "title":  "(재)광주테크노파크 공동활용 연구시설·장비 사용 안내",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2090",
+                      "posted":  "2026-03-16",
+                      "start":  "2026-03-16",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "인증·시험"
+                                 ],
+                      "target":  "중소기업, 대학·연구기관 등",
+                      "content":  "광주테크노파크 보유 연구장비 224대 공동활용, 시험·분석 및 기술지원"
+                  },
+                  {
+                      "id":  "gjtp-2079",
+                      "title":  "2026년 청년일자리도약장려금 사업",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2079",
+                      "posted":  "2026-01-01",
+                      "start":  "2026-01-01",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "2026년 청년일자리도약장려금 사업 안내"
+                  },
+                  {
+                      "id":  "gjtp-2062",
+                      "title":  "2026 광주TP 투자유치 IR 참여기업 모집공고(수시)",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2062",
+                      "posted":  "2026-01-02",
+                      "start":  "2026-01-02",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "",
+                      "content":  "광주TP 투자유치 IR 참여기업 수시 모집, 투자유치 네트워크 지원"
+                  },
+                  {
+                      "id":  "gjtp-2053",
+                      "title":  "전기차용 배터리 모듈, 팩 시스템 시험평가센터 입주기업 모집 상시 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2053",
+                      "posted":  "2025-12-05",
+                      "start":  "2025-12-05",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "",
+                      "content":  "전기차용 배터리 모듈·팩 시스템 시험평가센터 입주기업 상시모집"
+                  },
+                  {
+                      "id":  "gjtp-2278",
+                      "title":  "\u0027광주여자대학교 RISE사업단 코스메디케어 제품 실증 및 상용화 지원 용역\u0027 실증 및 상용화 공동연구 수혜기업 모집 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주 5개 구",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2278",
+                      "posted":  "2026-12-14",
+                      "start":  "2026-12-14",
+                      "end":  "2026-12-18",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "광주 5개 자치구에 본사·공장·지사가 있고 화장품 제조업 또는 책임판매업 등록을 마친 중소기업",
+                      "content":  "광주화장품생산시설을 활용한 시제품 제작·고도화(1개사, 최대 1,000만원 내외), 임상실증 별도 지원"
+                  },
+                  {
+                      "id":  "gjtp-2275",
+                      "title":  "｢2027년 지역 자율형 권역단위 핵심기업 육성(R\u0026D)｣ 지원을 위한 기술수요조사 공고(연장)",
+                      "org":  "광주테크노파크",
+                      "region":  "공통",
+                      "area":  "광주·전남",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2275",
+                      "posted":  "2026-11-17",
+                      "start":  "2026-11-17",
+                      "end":  "2026-12-04",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "수요조사",
+                                     "R\u0026D"
+                                 ],
+                      "target":  "지역 중소기업",
+                      "content":  "2027년 지역 자율형 권역단위 핵심기업 육성(R\u0026D) 지원을 위한 기술수요조사"
+                  },
+                  {
+                      "id":  "gjtp-2274",
+                      "title":  "\u0027AI 자율제조 실증(PoC) 지원\u0027 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2274",
+                      "posted":  "2026-11-11",
+                      "start":  "2026-11-11",
+                      "end":  "2026-11-17",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "",
+                      "content":  "AI 자율제조 실증(PoC) 지원"
+                  },
+                  {
+                      "id":  "gjtp-2272",
+                      "title":  "[산업 디지털전환 협업지원센터] \u0027현장 밀착형 AX 컨설팅 및 마스터플랜 수립 지원\u0027 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2272",
+                      "posted":  "2026-10-29",
+                      "start":  "2026-10-29",
+                      "end":  "2026-11-04",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "스마트공장·AX",
+                                     "컨설팅"
+                                 ],
+                      "target":  "",
+                      "content":  "현장 밀착형 AX 컨설팅 및 마스터플랜 수립 지원"
+                  },
+                  {
+                      "id":  "gjtp-2268",
+                      "title":  "[2026년 외국인유학생 연계 창업기업 성장지원사업] 인턴십 프로그램 참여기업 모집공고(2차, 동계방학)",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2268",
+                      "posted":  "2026-09-28",
+                      "start":  "2026-09-28",
+                      "end":  "2026-10-12",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "지역 내 창업기업",
+                      "content":  "외국인 유학생 인턴십 프로그램(동계방학) 참여기업 모집, 해외 네트워크 구축 도모"
+                  },
+                  {
+                      "id":  "gjtp-2267",
+                      "title":  "에이지테크 제품 실증 및 상용화 역량강화 사업 수혜기업 모집공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2267",
+                      "posted":  "2026-09-28",
+                      "start":  "2026-09-28",
+                      "end":  "2026-10-13",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "인증·시험"
+                                 ],
+                      "target":  "에이지테크 제품 보유 기업",
+                      "content":  "애로사항 진단, 사용성평가, 시제품 제작, 실증 결과 연계 제품 개선 지원"
+                  },
+                  {
+                      "id":  "gjtp-2266",
+                      "title":  "2026년 반도체 첨단패키징 실증센터 구축사업 수혜기업 3차 모집공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2266",
+                      "posted":  "2026-09-17",
+                      "start":  "2026-09-17",
+                      "end":  "2026-10-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "인증·시험"
+                                 ],
+                      "target":  "반도체 패키징 관련 기업",
+                      "content":  "설계·개발·검증·인증·사업화까지 단계별 전주기 지원(3차)"
+                  },
+                  {
+                      "id":  "gjtp-2265",
+                      "title":  "청년창업 거주지원시설(창업하여家) 입주자 3차 모집(연장)",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2265",
+                      "posted":  "2026-09-02",
+                      "start":  "2026-09-02",
+                      "end":  "2026-09-29",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "초기창업자, 예비창업자",
+                      "content":  "업무와 주거를 함께 할 수 있는 임대주택 공급(창업하여家 3차)"
+                  },
+                  {
+                      "id":  "gjtp-2263",
+                      "title":  "\u0027AI 응용제품 신속 상용화 지원사업\u0027 「만성질환 EMR Transformation」의료 기관 EMR 현황 및 기술 수요 조사 공고",
+                      "org":  "광주테크노파크",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.gjtp.or.kr/home/business.cs?act=view\u0026bsnssId=2263",
+                      "posted":  "2026-09-21",
+                      "start":  "2026-09-21",
+                      "end":  "2026-10-23",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "수요조사"
+                                 ],
+                      "target":  "의료기관",
+                      "content":  "만성질환 EMR 현황 및 AI 기술 수요조사"
+                  },
+                  {
+                      "id":  "jntp-A2026-000092",
+                      "title":  "2026년 나주형 청년 에너지 창업 사관학교(직·주·락·비) 사업 2차 수행기업 모집",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "나주",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000092",
+                      "posted":  "2026-12-22",
+                      "start":  "2026-12-23",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주",
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "나주시에 사업장을 둘 예비 청년창업자(18~45세), 나주시 소재 또는 이전 가능한 업력 7년 미만 스타트업",
+                      "content":  "총 1억 6천만원 규모. 직·주·락·비 패키지, TIPS·글로벌 액셀러레이팅, R\u0026D 기획, 해외진출 중 선택"
+                  },
+                  {
+                      "id":  "jntp-A2026-000091",
+                      "title":  "전남농공단지 기업맞춤형 특화지원사업 모집공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "목포·여수·순천·구례·화순·장흥·영암·함평·영광",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000091",
+                      "posted":  "2026-12-22",
+                      "start":  "2026-12-22",
+                      "end":  "2027-01-12",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "마케팅·수출",
+                                     "컨설팅"
+                                 ],
+                      "target":  "9개 시군의 농공단지 입주 확인서를 발급받은 기업",
+                      "content":  "시제품·인증·지식재산, 마케팅·전시회, 물류비, 안전환경 고도화, 기술·경영 컨설팅"
+                  },
+                  {
+                      "id":  "jntp-A2026-000090",
+                      "title":  "2027년 전남 친환경 HDPE 소형어선 규제자유특구 안착화지원",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000090",
+                      "posted":  "2026-12-14",
+                      "start":  "2026-12-14",
+                      "end":  "2026-12-29",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "인증·시험",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "전남 친환경 HDPE 소형어선 규제자유특구 특구사업자로 지정된 기업",
+                      "content":  "총 2억 4천만원, 기업당 최대 6천만원. 시제품, 시험평가, 인증, 전시회, 특허, 컨설팅"
+                  },
+                  {
+                      "id":  "jntp-A2026-000089",
+                      "title":  "2026년 전남 지역특화형 스마트공장(식품, 바이오) 구축지원사업(기초) 공고(3차)",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000089",
+                      "posted":  "2026-12-10",
+                      "start":  "2026-12-08",
+                      "end":  "2026-12-18",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "전남 소재 식품·바이오 분야 중소·중견 제조기업",
+                      "content":  "식품: 품질 검사장비 구축. 바이오: 환경제어·청정 공조, 검사장비 도입. 스마트공장사업관리시스템에서 접수"
+                  },
+                  {
+                      "id":  "jntp-A2026-000088",
+                      "title":  "2026년 뿌리산업 선도기업 육성사업 신규지원 공고(4차)",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남(프로그램별 시군 제한)",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000088",
+                      "posted":  "2026-12-09",
+                      "start":  "2026-12-10",
+                      "end":  "2027-01-13",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "스마트공장·AX",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "뿌리산업 기업. 프로그램별로 신청 가능한 시군이 다름",
+                      "content":  "시제품 최대 3천만원, 디지털전환 최대 7천만원, 공정 효율화, 이전·신규투자, 마케팅, 포스코 연계, 명장 컨설팅"
+                  },
+                  {
+                      "id":  "jntp-A2026-000087",
+                      "title":  "2026년도 전남 드론기업 역량강화 지원사업 재공고(R\u0026D)",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000087",
+                      "posted":  "2026-11-26",
+                      "start":  "2026-11-30",
+                      "end":  "2026-12-04",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "특별시 내 드론기업(국방분야 1개사)",
+                      "content":  "군 전력화 연계 및 해안 도서지역 방위용 드론 핵심기술 개발, 과제당 4천만원 이내"
+                  },
+                  {
+                      "id":  "jntp-A2026-000086",
+                      "title":  "2026년 지능형 로봇·피지컬 AI 얼라이언스 모집 2차 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000086",
+                      "posted":  "2026-11-13",
+                      "start":  "2026-11-13",
+                      "end":  "2026-11-27",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "네트워크"
+                                 ],
+                      "target":  "로봇·AI 기술 보유 기업, 도입 희망 기업, 대학·연구기관·협회",
+                      "content":  "지능형 로봇·피지컬 AI 얼라이언스 참여기관 모집. 모집기간 이후에도 추가 신청 가능"
+                  },
+                  {
+                      "id":  "jntp-A2026-000085",
+                      "title":  "2026년 전남 탄소중립 제조혁신 고도화 2단계 사업 기술지원 수혜기업 모집공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남 16개 시군",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000085",
+                      "posted":  "2026-11-10",
+                      "start":  "2026-11-11",
+                      "end":  "2026-11-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "컨설팅"
+                                 ],
+                      "target":  "도 탄소중립 사업의 컨설팅 지원 선정기업 등(세부 조건은 원문 확인)",
+                      "content":  "기업진단(필수)과 저탄소 기술지원(선택), 기업별 최대 4천만원"
+                  },
+                  {
+                      "id":  "jntp-A2026-000083",
+                      "title":  "2026년 전남 중소기업 연구조직 설립 및 R\u0026D 기획지원 사업 4차 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000083",
+                      "posted":  "2026-11-02",
+                      "start":  "2026-11-02",
+                      "end":  "2026-11-06",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D",
+                                     "컨설팅"
+                                 ],
+                      "target":  "전남 중소기업(1개사 내외)",
+                      "content":  "기업부설연구소·전담부서 설립, R\u0026D 과제 기획 컨설팅, 운영 교육 패키지"
+                  },
+                  {
+                      "id":  "jntp-A2026-000081",
+                      "title":  "2026년 [소상공인 IP 창출지원] 후속지원(레시피 특허) 사업 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000081",
+                      "posted":  "2026-10-26",
+                      "start":  "2026-10-26",
+                      "end":  "2026-11-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "지식재산"
+                                 ],
+                      "target":  "2026년 전남지식재산센터의 소상공인 IP 창출지원 등을 받은 소상공인",
+                      "content":  "보유 레시피의 특허 출원 지원"
+                  },
+                  {
+                      "id":  "jntp-A2026-000080",
+                      "title":  "2026 여수국가산업단지 AX실증산단 구축사업 모집",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "여수",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000080",
+                      "posted":  "2026-10-23",
+                      "start":  "2026-07-01",
+                      "end":  "2026-11-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "여수국가산업단지 관련 기업(세부 조건은 원문 확인)",
+                      "content":  "AX 실증산단 구축사업 4차 모집. AI 활용 인력운영 분야"
+                  },
+                  {
+                      "id":  "jntp-A2026-000079",
+                      "title":  "2026년 광양 지역산업 위기대응 맞춤형 지원사업 5차 통합공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "광양",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000079",
+                      "posted":  "2026-10-23",
+                      "start":  "2026-10-23",
+                      "end":  "2026-10-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "광양에 본사 또는 공장을 두고 3년 이상 가동한 철강산업·전후방 중소·중견기업",
+                      "content":  "지역산업 위기대응 맞춤형 지원사업 5차 통합공고"
+                  },
+                  {
+                      "id":  "jntp-A2026-000078",
+                      "title":  "2026년도 여수시 맞춤형 단계별 기업지원프로그램 2차 모집 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "여수",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000078",
+                      "posted":  "2026-10-21",
+                      "start":  "2026-10-21",
+                      "end":  "2026-10-27",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출",
+                                     "컨설팅"
+                                 ],
+                      "target":  "본사와 사업장이 여수에 있는 중소 제조업체(5개사 이내)",
+                      "content":  "마케팅, 컨설팅 등 단계별 기업지원"
+                  },
+                  {
+                      "id":  "jntp-A2026-000077",
+                      "title":  "2026년도 전남 드론기업 역량강화 지원사업 공고(R\u0026D)",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000077",
+                      "posted":  "2026-10-16",
+                      "start":  "2026-10-19",
+                      "end":  "2026-10-28",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "특별시 내 드론기업(4개사)",
+                      "content":  "민간분야 2개사, 국방분야 2개사의 드론 핵심기술 개발 지원"
+                  },
+                  {
+                      "id":  "jntp-A2026-000075",
+                      "title":  "2026년 지능형 로봇·피지컬 AI 얼라이언스 모집 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000075",
+                      "posted":  "2026-10-13",
+                      "start":  "2026-10-13",
+                      "end":  "2026-10-23",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "네트워크"
+                                 ],
+                      "target":  "로봇·AI 관련 기업·기관·단체",
+                      "content":  "지능형 로봇·피지컬 AI 얼라이언스 참여기관 모집(1차)"
+                  },
+                  {
+                      "id":  "jntp-A2026-000074",
+                      "title":  "「2026 이차전지 제조공정 친환경 안전관리 기반구축사업」 회원사 및 기업지원 수혜기업 모집",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "광양만권",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000074",
+                      "posted":  "2026-10-13",
+                      "start":  "2026-10-13",
+                      "end":  "2026-10-22",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "네트워크",
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "이차전지 원료·소재·부품 및 제조공정 관련 기업",
+                      "content":  "이차전지 제조공정 친환경 안전관리 기반구축사업 회원사 및 수혜기업 모집"
+                  },
+                  {
+                      "id":  "jntp-A2026-000073",
+                      "title":  "첨단로봇·AI 활용 중소기업 제조혁신 기업지원 3차 모집 공고_실증지원",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "무안",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000073",
+                      "posted":  "2026-10-10",
+                      "start":  "2026-10-13",
+                      "end":  "2026-10-15",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "무안군에 본사·공장·연구소·사업장을 둔 로봇 수요기업(로봇SI기업 참여)",
+                      "content":  "제조로봇 공정모델 실증, 기업당 최대 7천만원(기업부담금 있음)"
+                  },
+                  {
+                      "id":  "jntp-A2026-000071",
+                      "title":  "2026 여수시 지역산업위기대응 맞춤형 지원사업 5차 모집",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "여수",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000071",
+                      "posted":  "2026-10-08",
+                      "start":  "2026-10-12",
+                      "end":  "2026-10-20",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "",
+                      "content":  "지역산업위기대응 맞춤형 지원 5차. 잔여 프로그램: IPP\u0026D 1건, 에너지효율증대 1건"
+                  },
+                  {
+                      "id":  "jntp-A2026-000070",
+                      "title":  "2026년 나주형 청년 에너지 창업 사관학교(직·주·락·비) 사업 1차 수행기업 모집",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "나주",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000070",
+                      "posted":  "2026-10-06",
+                      "start":  "2026-10-19",
+                      "end":  "2026-10-23",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주",
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "나주시에 사업장을 둘 예비 청년창업자(18~45세), 업력 7년 미만 스타트업",
+                      "content":  "나주형 청년 에너지 창업 사관학교 1차 수행기업 모집"
+                  },
+                  {
+                      "id":  "jntp-A2026-000069",
+                      "title":  "2026년 전남 지역특화형 스마트공장(식품, 바이오) 구축지원사업(기초) 공고(2차)",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000069",
+                      "posted":  "2026-10-02",
+                      "start":  "2026-10-01",
+                      "end":  "2026-10-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "전남 소재 식품·바이오 분야 중소·중견 제조기업",
+                      "content":  "식품·바이오 특화 스마트공장 구축 지원(2차)"
+                  },
+                  {
+                      "id":  "jntp-A2026-000068",
+                      "title":  "전남농공단지 기업맞춤형 특화지원사업 모집공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "여수·순천·구례·영암",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000068",
+                      "posted":  "2026-10-01",
+                      "start":  "2026-10-02",
+                      "end":  "2026-10-16",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "마케팅·수출",
+                                     "컨설팅"
+                                 ],
+                      "target":  "4개 시군의 농공단지 입주 확인서를 발급받은 기업",
+                      "content":  "시제품·인증, 마케팅, 물류비, 안전환경 고도화, 컨설팅"
+                  },
+                  {
+                      "id":  "jntp-A2026-000067",
+                      "title":  "2026년 전남형 스마트공장(기초단계) 보급·확산사업(2차) 지원공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000067",
+                      "posted":  "2026-10-01",
+                      "start":  "2026-10-01",
+                      "end":  "2026-10-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "전남 소재 중소·중견 제조기업",
+                      "content":  "기초단계 스마트공장 구축에 지방비 60% 지원(도 30%, 시군 30%)"
+                  },
+                  {
+                      "id":  "jntp-A2026-000063",
+                      "title":  "2026년 전남 중소기업 연구조직 설립 및 R\u0026D 기획지원 사업 3차 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000063",
+                      "posted":  "2026-09-17",
+                      "start":  "2026-09-18",
+                      "end":  "2026-09-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D",
+                                     "컨설팅"
+                                 ],
+                      "target":  "전남 중소기업(1개사 내외)",
+                      "content":  "연구조직 설립 및 R\u0026D 기획 컨설팅, 운영 교육 패키지(3차)"
+                  },
+                  {
+                      "id":  "jntp-A2026-000062",
+                      "title":  "2026년 밀집지역 소재 중소기업 한국은행 C2자금 지원대상 확인서 발급 신청 접수",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남 21개 시군",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000062",
+                      "posted":  "2026-09-17",
+                      "start":  "2026-09-17",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "위기지원지역 소재 중·저신용(6~10등급) 중소기업·소상공인",
+                      "content":  "한국은행 C2자금(대출금 최대 20억원의 50% 이내 저리 지원) 이용을 위한 확인서 발급"
+                  },
+                  {
+                      "id":  "jntp-A2026-000059",
+                      "title":  "2026년 [소상공인 IP출원(상표출원) 지원사업] 소상공인 수혜자 모집 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000059",
+                      "posted":  "2026-09-14",
+                      "start":  "2026-02-27",
+                      "end":  "2026-11-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "지식재산"
+                                 ],
+                      "target":  "전남 소재 소상공인",
+                      "content":  "상호·브랜드 권리화를 위한 상표출원 지원"
+                  },
+                  {
+                      "id":  "jntp-A2026-000058",
+                      "title":  "「2026년도 화순군 시군구연고산업육성사업」화순군 바이오산업 활성화 지원사업 참여기업 모집 4차 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "화순",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000058",
+                      "posted":  "2026-09-14",
+                      "start":  "2026-09-15",
+                      "end":  "2026-09-23",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "",
+                      "content":  "화순군 바이오산업 활성화 지원사업 참여기업 4차 모집"
+                  },
+                  {
+                      "id":  "jntp-A2026-000057",
+                      "title":  "2026년 전남 탄소중립 제조혁신 고도화 2단계 사업 추가모집 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "순천·광양·화순·장흥",
+                      "url":  "https://pms.jntp.or.kr/ko/sub02/sub0202?mode=view\u0026bisProjAnnceIdx=A2026-000057",
+                      "posted":  "2026-09-09",
+                      "start":  "2026-09-09",
+                      "end":  "2026-09-18",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "컨설팅"
+                                 ],
+                      "target":  "4개 시군 소재 중소·중견기업(탄소 다배출 기업 중심)",
+                      "content":  "탄소수준 진단과 저탄소 기술지원. 중소기업 90%, 중견기업 70% 보조"
+                  },
+                  {
+                      "id":  "jcia-9992",
+                      "title":  "「전남콘텐츠기업지원센터」입주기업 상시모집 공고(4차)",
+                      "org":  "전남정보문화산업진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.jcia.or.kr/cf/Board/9992/detailView.do",
+                      "posted":  "2026-12-03",
+                      "start":  "2026-12-03",
+                      "end":  "2026-12-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "콘텐츠 기업",
+                      "content":  "전남콘텐츠기업지원센터 입주기업 상시모집(4차)"
+                  },
+                  {
+                      "id":  "jcia-9780",
+                      "title":  "2026년 전남글로벌게임센터 입주기업 상시모집 공고",
+                      "org":  "전남정보문화산업진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.jcia.or.kr/cf/Board/9780/detailView.do",
+                      "posted":  "2026-07-21",
+                      "start":  "2026-07-21",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "게임 분야 기업, (예비)창업자",
+                      "content":  "전남글로벌게임센터 입주기업 상시모집"
+                  },
+                  {
+                      "id":  "jcia-9739",
+                      "title":  "2026년 KOLAS 공인 시험성적서 발급 지원 공고",
+                      "org":  "전남정보문화산업진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.jcia.or.kr/cf/Board/9739/detailView.do",
+                      "posted":  "2026-07-06",
+                      "start":  "2026-07-06",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "인증·시험"
+                                 ],
+                      "target":  "전남 소재 중소 ICT/SW 기업",
+                      "content":  "SW 시험·인증을 위한 KOLAS 공인 시험성적서 발급 지원"
+                  },
+                  {
+                      "id":  "jcia-9562",
+                      "title":  "2026년 디지털 제품 서비스 컨설팅 및 테스팅 공고",
+                      "org":  "전남정보문화산업진흥원",
+                      "region":  "공통",
+                      "area":  "호남권",
+                      "url":  "https://www.jcia.or.kr/cf/Board/9562/detailView.do",
+                      "posted":  "2026-05-04",
+                      "start":  "2026-05-04",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "인증·시험",
+                                     "컨설팅"
+                                 ],
+                      "target":  "호남권 소재 중소 ICT/SW 기업",
+                      "content":  "SW 제품·개발 프로세스 품질 컨설팅 및 테스트 지원"
+                  },
+                  {
+                      "id":  "jcia-9555",
+                      "title":  "ICT 분야 신기술·서비스 규제 애로 해소를 위한 상담 지원 안내",
+                      "org":  "전남정보문화산업진흥원",
+                      "region":  "공통",
+                      "area":  "전국",
+                      "url":  "https://www.jcia.or.kr/cf/Board/9555/detailView.do",
+                      "posted":  "2026-04-29",
+                      "start":  "2026-04-29",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "컨설팅"
+                                 ],
+                      "target":  "ICT 규제 개선에 관심 있는 기업",
+                      "content":  "ICT 규제샌드박스 설명회 및 기업별 1:1 상담"
+                  },
+                  {
+                      "id":  "jcia-9978",
+                      "title":  "2026년 전남광주 제3기「지역자원 연계 청년창업 지원사업」 목표 미달성 지역 추가 선정 공고",
+                      "org":  "전남정보문화산업진흥원",
+                      "region":  "공통",
+                      "area":  "광주·전남",
+                      "url":  "https://www.jcia.or.kr/cf/Board/9978/detailView.do",
+                      "posted":  "2026-11-25",
+                      "start":  "2026-11-25",
+                      "end":  "2026-11-26",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "",
+                      "content":  "지역자원 연계 청년창업 지원사업 제3기, 목표 미달성 지역 추가 선정"
+                  },
+                  {
+                      "id":  "iris-025857",
+                      "title":  "2027년도 제1차 백신실용화기술개발사업단 신규지원 대상과제 공고",
+                      "org":  "한국보건산업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025857\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-28",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-26",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "백신실용화기술개발사업단 2027년 1차 신규과제(미래대응·미해결, 백신기반기술). 마감일 15시까지 기관 승인 필요"
+                  },
+                  {
+                      "id":  "iris-025818",
+                      "title":  "2027년 신규 블루카본(갯벌, 해조류, 조하대퇴적물 등) 산정 고도화 및 활용기술 개발 사업 신규과제 선정계획 공고",
+                      "org":  "해양수산과학기술진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025818\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-28",
+                      "start":  "2026-12-28",
+                      "end":  "2027-02-01",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "갯벌·해조류 등 신규 블루카본의 산정 고도화와 활용기술 개발"
+                  },
+                  {
+                      "id":  "iris-025658",
+                      "title":  "AI 기반 바이오 데이터 소재 통합 분석 활용 지원사업",
+                      "org":  "한국환경산업기술원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025658\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-24",
+                      "start":  "2026-12-23",
+                      "end":  "2027-01-25",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "섬·담수 야생생물과 멸종위기종의 소재 확보, 유용정보·사업화 소재 개발 6개 과제"
+                  },
+                  {
+                      "id":  "iris-025617",
+                      "title":  "2027년도 제1차 식품의약품안전처 출연연구개발사업 신규과제 통합 공고",
+                      "org":  "한국보건산업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025617\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-24",
+                      "end":  "2027-01-25",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "식품의약품안전처 2027년 1차 출연연구개발사업 신규과제. 마감일 14시까지 기관 승인 필요"
+                  },
+                  {
+                      "id":  "iris-025521",
+                      "title":  "\u0027산림산업 작업자 안전확보 기술개발\u0027 사업 2027년도 신규과제 선정계획 공고",
+                      "org":  "한국임업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025521\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-23",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "벌목 작업자를 보호하는 첨단 벌목장비 개발·실증"
+                  },
+                  {
+                      "id":  "iris-025520",
+                      "title":  "\u0027산림 지식재산 기반 유레카 기술개발\u0027 사업 2027년도 신규과제 선정계획 공고",
+                      "org":  "한국임업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025520\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-23",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D",
+                                     "지식재산"
+                                 ],
+                      "target":  "",
+                      "content":  "산림 분야 우수특허의 사업화와 현장적용 기술개발"
+                  },
+                  {
+                      "id":  "iris-025519",
+                      "title":  "\u0027K-방산기술 기반 스마트 산불 정밀타격 기술개발\u0027 사업 2027년도 신규과제 선정계획 공고",
+                      "org":  "한국임업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025519\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-23",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "산불 공중 진화 고도화와 방산기술 기반 지상 정밀타격 기술개발"
+                  },
+                  {
+                      "id":  "iris-025518",
+                      "title":  "\u0027AI 기반 임도 설계 및 유지관리 최적화 기술개발\u0027 사업 2027년도 신규과제 선정계획 공고",
+                      "org":  "한국임업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025518\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-23",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "AI 기반 임도 신설·유지관리·활용 기술개발"
+                  },
+                  {
+                      "id":  "iris-025517",
+                      "title":  "\u0027AI 기반 바이오 데이터·소재 통합·활용 지원\u0027 사업 2027년도 신규과제 선정계획 공고",
+                      "org":  "한국임업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025517\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-23",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "산림생명자원 데이터·소재의 통합·활용과 산업화 기술개발"
+                  },
+                  {
+                      "id":  "iris-025417",
+                      "title":  "2027년도 환경기술개발사업 신규과제 추진계획 공고",
+                      "org":  "한국환경산업기술원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025417\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-18",
+                      "start":  "2026-12-18",
+                      "end":  "2027-02-26",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "기후에너지환경부 2027년도 환경기술개발사업 신규과제"
+                  },
+                  {
+                      "id":  "iris-025157",
+                      "title":  "2027년 「AX실증밸리조성(R\u0026D) 」사업 신규지원대상 과제 통합 공고",
+                      "org":  "정보통신산업진흥원",
+                      "region":  "공통",
+                      "area":  "광주·전남",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025157\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-07",
+                      "start":  "2026-12-17",
+                      "end":  "2027-01-06",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D",
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "참여를 희망하는 연구개발기관",
+                      "content":  "전남광주 실증거점에서 도시·생활혁신 AX, 자율주행 모빌리티 AX 기술 개발·실증(지정공모 4개, 자유공모 5개). 마감일 17시"
+                  },
+                  {
+                      "id":  "iris-025097",
+                      "title":  "2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 1차공모",
+                      "org":  "농촌진흥청",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025097\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-07",
+                      "start":  "2026-12-07",
+                      "end":  "2027-01-05",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "농촌진흥청 2027년도 농업과학기술 연구개발사업 신규과제 1차 공모"
+                  },
+                  {
+                      "id":  "iris-024937",
+                      "title":  "2027년 한-스페인 에너지국제공동연구사업신규지원대상 연구개발과제 공고",
+                      "org":  "한국에너지기술평가원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024937\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-11-26",
+                      "start":  "2026-12-03",
+                      "end":  "2027-02-02",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "",
+                      "content":  "한국·스페인 에너지 국제공동연구 신규과제"
+                  },
+                  {
+                      "id":  "jbf-8136",
+                      "title":  "2026년 전남바이오진흥원 입주기업 모집 공고(연중 상시)",
+                      "org":  "전남바이오진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://jbf.kr/index.do?command=view\u0026wr_id=8136\u0026contentId=430",
+                      "posted":  "2026-01-14",
+                      "start":  "",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "바이오 중소·벤처기업, 창업기업(예비창업자 포함)",
+                      "content":  "2026년 신규 입주기업 연중 상시 모집(바이오의약·그린바이오·해양바이오본부)"
+                  },
+                  {
+                      "id":  "jbf-8569",
+                      "title":  "[한국식품산업클러스터진흥원] 2027년 공동기술개발사업(지역특화 상품개발) 모집 공고(~1.8.)",
+                      "org":  "전남바이오진흥원",
+                      "region":  "전국",
+                      "area":  "식품융합클러스터 권역",
+                      "url":  "https://jbf.kr/index.do?command=view\u0026wr_id=8569\u0026contentId=430",
+                      "posted":  "2026-12-24",
+                      "start":  "",
+                      "end":  "2027-01-08",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "R\u0026D",
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "소재 지역 농·축·수산물을 쓰는 식품 제조업체와 지역 거점 연구기관의 컨소시엄",
+                      "content":  "지역특화 상품 기술개발부터 사업화까지 전주기 지원(한국식품산업클러스터진흥원 사업)"
+                  },
+                  {
+                      "id":  "jbf-8557",
+                      "title":  "[중소벤처기업부] 2027년 신성장 분야 혁신기업 육성 참여기업 모집공고(~12.30.)",
+                      "org":  "전남바이오진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://jbf.kr/index.do?command=view\u0026wr_id=8557\u0026contentId=430",
+                      "posted":  "2026-12-10",
+                      "start":  "",
+                      "end":  "2026-12-30",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "컨설팅",
+                                     "자금·투자"
+                                 ],
+                      "target":  "신안보·제약바이오·기후테크·K-소비재 분야별 자격을 갖춘 중소기업",
+                      "content":  "300개사 선정, 전문 컨설팅과 사업화·금융·수출·인력·R\u0026D 지원사업 연계 및 우대(중소벤처기업부 사업)"
+                  },
+                  {
+                      "id":  "jbf-8555",
+                      "title":  "[순천시] 그린바이오산업 육성지구 입주기업 공고",
+                      "org":  "전남바이오진흥원",
+                      "region":  "전남권",
+                      "area":  "순천",
+                      "url":  "https://jbf.kr/index.do?command=view\u0026wr_id=8555\u0026contentId=430",
+                      "posted":  "2026-12-07",
+                      "start":  "2027-01-19",
+                      "end":  "2027-01-19",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "그린바이오 관련 기업",
+                      "content":  "그린바이오산업 육성지구 내 생산시설 입주기업 모집. 접수는 2027년 1월 19일 10~17시 하루, 순천시청 방문 제출"
+                  },
+                  {
+                      "id":  "biz-128509",
+                      "title":  "진도군 2027년 진도아리랑 농수산물 택배비 지원사업 신청 공고",
+                      "org":  "진도군청",
+                      "region":  "전남권",
+                      "area":  "진도",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128509",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-06",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "농수산"
+                                 ],
+                      "target":  "",
+                      "content":  "진도아리랑 농수산물 택배비 지원"
+                  },
+                  {
+                      "id":  "biz-128508",
+                      "title":  "진도군 2027년 포장재 제작 지원사업 신청 공고",
+                      "org":  "진도군청",
+                      "region":  "전남권",
+                      "area":  "진도",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128508",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-06",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "농수산"
+                                 ],
+                      "target":  "",
+                      "content":  "2027년 포장재 제작 지원"
+                  },
+                  {
+                      "id":  "biz-128506",
+                      "title":  "여수시 2027년 제28차 세계대표자대회 및 수출상담회 기업 모집 공고",
+                      "org":  "여수시청",
+                      "region":  "전남권",
+                      "area":  "여수",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128506",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-22",
+                      "end":  "2027-01-07",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "",
+                      "content":  "제28차 세계대표자대회 및 수출상담회 참가기업 모집"
+                  },
+                  {
+                      "id":  "biz-128428",
+                      "title":  "곡성군 2027년 공동영농 확산지원 사업자 모집 공고",
+                      "org":  "곡성군청",
+                      "region":  "전남권",
+                      "area":  "곡성",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128428",
+                      "posted":  "2026-12-16",
+                      "start":  "2026-12-15",
+                      "end":  "2027-01-08",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "농수산"
+                                 ],
+                      "target":  "",
+                      "content":  "공동영농 확산지원 사업자 모집"
+                  },
+                  {
+                      "id":  "biz-128399",
+                      "title":  "여수시 2027년 농업기술보급 시범사업 신청 공고",
+                      "org":  "여수시청",
+                      "region":  "전남권",
+                      "area":  "여수",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128399",
+                      "posted":  "2026-12-15",
+                      "start":  "2027-01-05",
+                      "end":  "2027-01-19",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "농수산"
+                                 ],
+                      "target":  "",
+                      "content":  "2027년 농업기술보급 시범사업 신청"
+                  },
+                  {
+                      "id":  "biz-128290",
+                      "title":  "순천시 AI 맞춤형 비즈니스 솔루션 보급사업 참여 소상공인 모집 공고",
+                      "org":  "순천시청",
+                      "region":  "전남권",
+                      "area":  "순천",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128290",
+                      "posted":  "2026-12-08",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "AI 맞춤형 비즈니스 솔루션 보급"
+                  },
+                  {
+                      "id":  "biz-128272",
+                      "title":  "광산구 2026년 임차 소상공인 카드수수료 지원사업 공고",
+                      "org":  "광산구청",
+                      "region":  "광주권",
+                      "area":  "광주 광산구",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128272",
+                      "posted":  "2026-12-04",
+                      "start":  "2026-03-03",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "자금·투자"
+                                 ],
+                      "target":  "임차 소상공인",
+                      "content":  "카드수수료 지원"
+                  },
+                  {
+                      "id":  "biz-128245",
+                      "title":  "2026년 영광 관광 활성화를 위한 단체관광객 유치 인센티브 지원사업 재공고",
+                      "org":  "영광군청",
+                      "region":  "전남권",
+                      "area":  "영광",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128245",
+                      "posted":  "2026-12-03",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "관광"
+                                 ],
+                      "target":  "",
+                      "content":  "단체관광객 유치 인센티브 지원"
+                  },
+                  {
+                      "id":  "biz-128154",
+                      "title":  "고흥군 2027년 식량분야 지원 사업 신청ㆍ접수 공고",
+                      "org":  "고흥군청",
+                      "region":  "전남권",
+                      "area":  "고흥",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128154",
+                      "posted":  "2026-11-26",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "사업별 상이",
+                      "gone":  false,
+                      "fields":  [
+                                     "농수산"
+                                 ],
+                      "target":  "",
+                      "content":  "2027년 식량분야 지원사업 신청"
+                  },
+                  {
+                      "id":  "biz-127946",
+                      "title":  "출산전후휴가 사업주 부담금 지원을 통한 임산부 직장맘 고용유지 지원사업 공고",
+                      "org":  "광주일가정양립지원본부",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127946",
+                      "posted":  "2026-11-16",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "출산전후휴가 사업주 부담금 지원을 통한 임산부 고용유지"
+                  },
+                  {
+                      "id":  "biz-127926",
+                      "title":  "광양시 2026년 기업환경 개선사업 참여기업 추가 모집 재공고",
+                      "org":  "광양여성새로일하기센터",
+                      "region":  "전남권",
+                      "area":  "광양",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127926",
+                      "posted":  "2026-11-13",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "기업환경 개선사업 참여기업 추가 모집"
+                  },
+                  {
+                      "id":  "biz-127733",
+                      "title":  "2026년 2차 프로젝트형 수산 수출기업 육성사업 참여기업 모집 연장 공고",
+                      "org":  "전남중소기업일자리경제진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127733",
+                      "posted":  "2026-11-06",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "선착순 접수",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출",
+                                     "농수산"
+                                 ],
+                      "target":  "",
+                      "content":  "프로젝트형 수산 수출기업 육성사업 2차 참여기업 모집"
+                  },
+                  {
+                      "id":  "biz-127378",
+                      "title":  "순천시 2026년 착한가격업소 신규 모집 공고",
+                      "org":  "순천시청",
+                      "region":  "전남권",
+                      "area":  "순천",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127378",
+                      "posted":  "2026-10-21",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "상시 접수",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인"
+                                 ],
+                      "target":  "",
+                      "content":  "착한가격업소 신규 모집"
+                  },
+                  {
+                      "id":  "biz-127258",
+                      "title":  "2026년 중소기업 온라인몰 입점 지원사업 참여기업 모집 변경 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127258",
+                      "posted":  "2026-10-16",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "상시 접수",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "중소기업",
+                      "content":  "온라인몰 입점 지원"
+                  },
+                  {
+                      "id":  "biz-126939",
+                      "title":  "2026년 전라남도 중소기업 육성자금 지원계획 3차 변경 공고",
+                      "org":  "전남중소기업일자리경제진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126939",
+                      "posted":  "2026-10-01",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "중소기업",
+                      "content":  "중소기업 육성자금 지원계획(3차 변경)"
+                  },
+                  {
+                      "id":  "biz-126914",
+                      "title":  "목포시 2026년 국산김치 사용업소 식자재 구입비 지원사업 공고",
+                      "org":  "목포시청",
+                      "region":  "전남권",
+                      "area":  "목포",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126914",
+                      "posted":  "2026-10-01",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인"
+                                 ],
+                      "target":  "국산김치 사용업소",
+                      "content":  "식자재 구입비 지원"
+                  },
+                  {
+                      "id":  "biz-126835",
+                      "title":  "2026년 제작 장비사용 수수료 지원사업 농식품업체 모집 공고",
+                      "org":  "남해안권발효식품산업지원센터",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126835",
+                      "posted":  "2026-09-29",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "농수산"
+                                 ],
+                      "target":  "농식품업체",
+                      "content":  "제작 장비사용 수수료 지원"
+                  },
+                  {
+                      "id":  "biz-126473",
+                      "title":  "2026년 4차 사회연대경제 청년 일경험사업 시범사업 참여기업 모집 공고",
+                      "org":  "전남사회적경제통합지원센터",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126473",
+                      "posted":  "2026-09-15",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "모집 마감시",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "사회연대경제 청년 일경험 시범사업 참여기업 4차 모집"
+                  },
+                  {
+                      "id":  "biz-126278",
+                      "title":  "보성군 2026년 단체관광객 유치 인센티브 지원계획 변경 공고",
+                      "org":  "보성군청",
+                      "region":  "전남권",
+                      "area":  "보성",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126278",
+                      "posted":  "2026-09-08",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "관광"
+                                 ],
+                      "target":  "",
+                      "content":  "단체관광객 유치 인센티브 지원"
+                  },
+                  {
+                      "id":  "biz-126273",
+                      "title":  "곡성군 2026년 4차 신중년 희망일자리 장려금 지원사업 참여기업 모집 공고",
+                      "org":  "곡성군청",
+                      "region":  "전남권",
+                      "area":  "곡성",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126273",
+                      "posted":  "2026-09-08",
+                      "start":  "2026-09-04",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "신중년 희망일자리 장려금 지원사업 4차 참여기업 모집"
+                  },
+                  {
+                      "id":  "biz-126053",
+                      "title":  "2026년 하반기 일반경영안정자금 지원 계획 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126053",
+                      "posted":  "2026-09-02",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "",
+                      "content":  "2026년 하반기 일반경영안정자금 지원"
+                  },
+                  {
+                      "id":  "biz-126051",
+                      "title":  "2026년 하반기 구조고도화자금 지원 계획 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126051",
+                      "posted":  "2026-09-02",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "",
+                      "content":  "2026년 하반기 구조고도화자금 지원"
+                  },
+                  {
+                      "id":  "biz-126048",
+                      "title":  "2026년 하반기 중점산업 창업 중소기업 육성 및 주력산업 위기극복 및 수출ㆍ기술 경쟁력 강화 금융지원 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "전남권",
+                      "area":  "광주 5개 구",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000126048",
+                      "posted":  "2026-09-02",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "모집 완료시",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "5개 자치구 중소기업 중 신용보증기금·기술보증기금 보증을 담보로 하는 업체",
+                      "content":  "중점산업 창업기업 육성, 주력산업 위기극복 및 수출·기술 경쟁력 강화 금융지원"
+                  },
+                  {
+                      "id":  "biz-125805",
+                      "title":  "2026년 사회연대경제 서비스체험 페어 참여기업 모집 공고",
+                      "org":  "전남사회적경제통합지원센터",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125805",
+                      "posted":  "2026-08-25",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "상시 접수",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "",
+                      "content":  "사회연대경제 서비스체험 페어 참여기업 모집"
+                  },
+                  {
+                      "id":  "biz-125699",
+                      "title":  "2026년 2차 우수 소상공인 기획전 참여 업체 모집 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125699",
+                      "posted":  "2026-08-24",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "모집 완료시",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "우수 소상공인 기획전 참여업체 2차 모집"
+                  },
+                  {
+                      "id":  "biz-125592",
+                      "title":  "2026년 하반기 완도군 단체관광객 유치 여행사 인센티브 지원계획 공고",
+                      "org":  "완도군청",
+                      "region":  "전남권",
+                      "area":  "완도",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125592",
+                      "posted":  "2026-08-19",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "관광"
+                                 ],
+                      "target":  "여행사",
+                      "content":  "단체관광객 유치 인센티브 지원"
+                  },
+                  {
+                      "id":  "biz-125582",
+                      "title":  "2026년 해외지사화 지원사업 참여기업 모집 공고",
+                      "org":  "KOTRA광주전남지원본부",
+                      "region":  "공통",
+                      "area":  "광주·전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125582",
+                      "posted":  "2026-08-19",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "",
+                      "content":  "해외지사화 지원사업 참여기업 모집"
+                  },
+                  {
+                      "id":  "biz-125562",
+                      "title":  "미래자동차 소음저감 기술 평가 기반구축 지원사업 기업 모집 공고",
+                      "org":  "한국자동차연구원",
+                      "region":  "공통",
+                      "area":  "광주·전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125562",
+                      "posted":  "2026-08-19",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품",
+                                     "인증·시험"
+                                 ],
+                      "target":  "",
+                      "content":  "미래자동차 소음저감 기술 평가 기반구축 지원사업 기업 모집"
+                  },
+                  {
+                      "id":  "biz-125266",
+                      "title":  "2026년 중동 상황 대응 긴급 수출물류비 사업 대상 모집 공고",
+                      "org":  "전남창조경제혁신센터",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125266",
+                      "posted":  "2026-08-10",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "",
+                      "content":  "중동 상황 대응 긴급 수출물류비 지원"
+                  },
+                  {
+                      "id":  "biz-124693",
+                      "title":  "광양시 2026년 2차 식품안심업소(음식점 위생등급) 지정 컨설팅 참여업소 모집 공고",
+                      "org":  "광양시청",
+                      "region":  "전남권",
+                      "area":  "광양",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124693",
+                      "posted":  "2026-07-24",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "모집 완료시",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "컨설팅"
+                                 ],
+                      "target":  "음식점",
+                      "content":  "식품안심업소(위생등급) 지정 컨설팅"
+                  },
+                  {
+                      "id":  "biz-124179",
+                      "title":  "여수시 2026년 소상공인 융자금 이차보전 지원 계획 변경 공고",
+                      "org":  "여수시청",
+                      "region":  "전남권",
+                      "area":  "여수",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124179",
+                      "posted":  "2026-07-09",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "자금·투자"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "융자금 이차보전 지원"
+                  },
+                  {
+                      "id":  "biz-124086",
+                      "title":  "2026년 뷰티 라이브커머스 활성화지원 참여기업 모집 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124086",
+                      "posted":  "2026-07-08",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "모집 완료시",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "",
+                      "content":  "뷰티 라이브커머스 활성화 지원 참여기업 모집"
+                  },
+                  {
+                      "id":  "biz-123877",
+                      "title":  "2026년 여수엑스포항 국제크루즈 관광객 유치 인센티브 지원 변경 공고",
+                      "org":  "전남광주통합특별시",
+                      "region":  "전남권",
+                      "area":  "여수",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123877",
+                      "posted":  "2026-07-02",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "관광"
+                                 ],
+                      "target":  "",
+                      "content":  "여수엑스포항 국제크루즈 관광객 유치 인센티브 지원"
+                  },
+                  {
+                      "id":  "biz-123711",
+                      "title":  "2026년 소상공인 육성자금 지원계획 변경 공고",
+                      "org":  "전남신용보증재단",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123711",
+                      "posted":  "2026-06-29",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "자금·투자"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "소상공인 육성자금 지원계획(변경)"
+                  },
+                  {
+                      "id":  "biz-122656",
+                      "title":  "2026년 전남 영화ㆍ드라마 제작 인센티브 지원사업 공고",
+                      "org":  "전라남도",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122656",
+                      "posted":  "2026-06-01",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "콘텐츠"
+                                 ],
+                      "target":  "",
+                      "content":  "영화·드라마 제작 인센티브 지원"
+                  },
+                  {
+                      "id":  "biz-121681",
+                      "title":  "2026년 첫걸음입점 광주소상공인 지원사업 참여 소상공인 모집 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121681",
+                      "posted":  "2026-05-07",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "모집 완료시",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "첫걸음입점 지원"
+                  },
+                  {
+                      "id":  "biz-121631",
+                      "title":  "2026년 기술닥터제 지원사업 참여기업 모집 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121631",
+                      "posted":  "2026-05-06",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "상시 접수",
+                      "gone":  false,
+                      "fields":  [
+                                     "컨설팅"
+                                 ],
+                      "target":  "",
+                      "content":  "기술닥터제 지원사업 참여기업 모집"
+                  },
+                  {
+                      "id":  "biz-121247",
+                      "title":  "2026년 3D프린팅 모형설계 및 후가공 수혜기업 모집 공고",
+                      "org":  "전남테크노파크",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121247",
+                      "posted":  "2026-04-24",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시 까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "",
+                      "content":  "3D프린팅 모형설계 및 후가공 지원"
+                  },
+                  {
+                      "id":  "biz-121231",
+                      "title":  "2026년 소상공인 SNSㆍ블로그 홍보지원 참여업체 모집 공고(디지털콘텐츠 홍보지원사업)",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121231",
+                      "posted":  "2026-04-24",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "모집규모 충족시",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "SNS·블로그 홍보 지원"
+                  },
+                  {
+                      "id":  "biz-121214",
+                      "title":  "[광주ㆍ전북ㆍ전남] 2026년 광주ㆍ호남권 거점기업 육성 금융지원 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "공통",
+                      "area":  "광주·전북·전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000121214",
+                      "posted":  "2026-04-23",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "",
+                      "content":  "광주·호남권 거점기업 육성 금융지원"
+                  },
+                  {
+                      "id":  "biz-120976",
+                      "title":  "2026년 광주산업화디자인프로젝트 글로벌 디자인 전문기업 육성 지원 참여기업 모집 공고",
+                      "org":  "광주디자인진흥원",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120976",
+                      "posted":  "2026-04-17",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출",
+                                     "컨설팅"
+                                 ],
+                      "target":  "디자인 전문기업",
+                      "content":  "광주산업화디자인프로젝트 글로벌 디자인 전문기업 육성"
+                  },
+                  {
+                      "id":  "biz-120944",
+                      "title":  "2026년 소상공인 신규채용 인건비 지원사업 모집 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120944",
+                      "posted":  "2026-04-17",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "인력·교육"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "신규채용 인건비 지원"
+                  },
+                  {
+                      "id":  "biz-120897",
+                      "title":  "2026년 수산가공제품 박람회 참가 지원사업 공고",
+                      "org":  "전남중소기업일자리경제진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120897",
+                      "posted":  "2026-04-16",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출",
+                                     "농수산"
+                                 ],
+                      "target":  "",
+                      "content":  "수산가공제품 박람회 참가 지원"
+                  },
+                  {
+                      "id":  "biz-120889",
+                      "title":  "목포시 2026년 소상공인 융자금 이차보전 지원 정정 공고",
+                      "org":  "전남신용보증재단",
+                      "region":  "전남권",
+                      "area":  "목포",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120889",
+                      "posted":  "2026-04-16",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "자금·투자"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "융자금 이차보전 지원"
+                  },
+                  {
+                      "id":  "biz-120805",
+                      "title":  "2026년 해외 세일즈출장 및 바이어초청 지원사업 참가업체 모집 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120805",
+                      "posted":  "2026-04-14",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "",
+                      "content":  "해외 세일즈출장 및 바이어초청 지원"
+                  },
+                  {
+                      "id":  "biz-120715",
+                      "title":  "2026년 중동사태 대응을 위한 소상공인 특례보증 지원사업 공고",
+                      "org":  "광주신용보증재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120715",
+                      "posted":  "2026-04-13",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "자금·투자"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "중동사태 대응 특례보증 지원"
+                  },
+                  {
+                      "id":  "biz-120318",
+                      "title":  "2026년 해외물류비 지원사업 참가업체 모집 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120318",
+                      "posted":  "2026-04-02",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "",
+                      "content":  "해외물류비 지원"
+                  },
+                  {
+                      "id":  "biz-120250",
+                      "title":  "2026년 가족친화인증 지원 및 가족친화경영문화 확산을 위한 가족친화경영 컨설팅 참여 기업(관) 모집 공고",
+                      "org":  "광주일가정양립지원본부",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120250",
+                      "posted":  "2026-04-01",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "컨설팅",
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "가족친화인증 및 가족친화경영 컨설팅 지원"
+                  },
+                  {
+                      "id":  "biz-120234",
+                      "title":  "2026년 청년창업특례보증 지원계획 공고",
+                      "org":  "광주광역시",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120234",
+                      "posted":  "2026-04-01",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자",
+                                     "창업·입주"
+                                 ],
+                      "target":  "청년창업자",
+                      "content":  "청년창업특례보증 지원"
+                  },
+                  {
+                      "id":  "biz-120233",
+                      "title":  "2026년 중소기업 수출보험료 지원사업 신청 안내 변경 공고",
+                      "org":  "한국무역보험공사광주전남지사",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120233",
+                      "posted":  "2026-04-01",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출",
+                                     "자금·투자"
+                                 ],
+                      "target":  "중소기업",
+                      "content":  "수출보험료 지원"
+                  },
+                  {
+                      "id":  "biz-120135",
+                      "title":  "2026년 하남산업단지 중소기업 보증료 지원사업 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주 하남산단",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120135",
+                      "posted":  "2026-03-30",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "하남산업단지 중소기업",
+                      "content":  "보증료 지원"
+                  },
+                  {
+                      "id":  "biz-120134",
+                      "title":  "2026년 평동산업단지 중소기업 보증료 지원사업 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주 평동산단",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120134",
+                      "posted":  "2026-03-30",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "평동산업단지 중소기업",
+                      "content":  "보증료 지원"
+                  },
+                  {
+                      "id":  "biz-119834",
+                      "title":  "2026년 벤처기업육성자금 지원계획 공고",
+                      "org":  "기술보증기금",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119834",
+                      "posted":  "2026-03-23",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "벤처기업",
+                      "content":  "벤처기업육성자금 지원"
+                  },
+                  {
+                      "id":  "biz-119825",
+                      "title":  "북구 2026년 온라인쇼핑몰(북소e몰) 입점 소상공인 모집 공고",
+                      "org":  "북구청",
+                      "region":  "광주권",
+                      "area":  "광주 북구",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119825",
+                      "posted":  "2026-03-23",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "온라인쇼핑몰(북소e몰) 입점 모집"
+                  },
+                  {
+                      "id":  "biz-119668",
+                      "title":  "목포시 2026년 골목형상점가 모집 공고",
+                      "org":  "목포시청",
+                      "region":  "전남권",
+                      "area":  "목포",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119668",
+                      "posted":  "2026-03-18",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "상시 접수",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인"
+                                 ],
+                      "target":  "",
+                      "content":  "골목형상점가 모집"
+                  },
+                  {
+                      "id":  "biz-119274",
+                      "title":  "2026년 공동안전관리자 지원사업 참여기업 모집 공고",
+                      "org":  "광주상공회의소",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119274",
+                      "posted":  "2026-03-09",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "선착순 접수",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육",
+                                     "컨설팅"
+                                 ],
+                      "target":  "",
+                      "content":  "공동안전관리자 지원사업 참여기업 모집"
+                  },
+                  {
+                      "id":  "biz-119255",
+                      "title":  "2026년 소상공인 디지털 전환 지원사업 신청ㆍ접수 공고",
+                      "org":  "전라남도",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119255",
+                      "posted":  "2026-03-09",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "디지털 전환 지원"
+                  },
+                  {
+                      "id":  "biz-119193",
+                      "title":  "2026년 직장문화 개선 컨설팅 참여 기업ㆍ기관 신청 안내 공고",
+                      "org":  "광주일가정양립지원본부",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119193",
+                      "posted":  "2026-03-06",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "선착순 접수",
+                      "gone":  false,
+                      "fields":  [
+                                     "컨설팅",
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "직장문화 개선 컨설팅"
+                  },
+                  {
+                      "id":  "biz-119025",
+                      "title":  "임산부 직장생활 패키지 용품 지원 사업 공고(임산부 직장 친화 환경 조성)",
+                      "org":  "광주일가정양립지원본부",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119025",
+                      "posted":  "2026-03-03",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "",
+                      "content":  "임산부 직장생활 패키지 용품 지원"
+                  },
+                  {
+                      "id":  "biz-118381",
+                      "title":  "2026년 공산품 수출 중소기업 글로벌 경쟁력 강화 긴급지원 사업 대상 모집 공고",
+                      "org":  "전남중소기업일자리경제진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118381",
+                      "posted":  "2026-02-10",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "매월 10일 18:00까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "공산품 수출 중소기업",
+                      "content":  "글로벌 경쟁력 강화 긴급지원"
+                  },
+                  {
+                      "id":  "biz-118203",
+                      "title":  "2026년 식품진흥기금 융자지원계획 공고",
+                      "org":  "광주광역시",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118203",
+                      "posted":  "2026-02-04",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "",
+                      "content":  "식품진흥기금 융자지원"
+                  },
+                  {
+                      "id":  "biz-118134",
+                      "title":  "2026년 중소유통업구조개선자금 지원계획 공고",
+                      "org":  "광주경제진흥상생일자리재단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118134",
+                      "posted":  "2026-02-03",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "",
+                      "content":  "중소유통업 구조개선자금 지원"
+                  },
+                  {
+                      "id":  "biz-117948",
+                      "title":  "서구 2026년 소상공인 카드수수료 지원 사업 공고",
+                      "org":  "서구청",
+                      "region":  "광주권",
+                      "area":  "광주 서구",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117948",
+                      "posted":  "2026-01-29",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "소상공인",
+                                     "자금·투자"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "카드수수료 지원"
+                  },
+                  {
+                      "id":  "biz-117371",
+                      "title":  "인공지능 유치기업 보조금 지원사업 모집 공고",
+                      "org":  "인공지능산업융합사업단",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117371",
+                      "posted":  "2026-01-13",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자",
+                                     "스마트공장·AX"
+                                 ],
+                      "target":  "인공지능 유치기업",
+                      "content":  "보조금 지원"
+                  },
+                  {
+                      "id":  "biz-117350",
+                      "title":  "2026년 장성군 단체관광객 유치 여행사 인센티브 운영계획 공고",
+                      "org":  "장성군청",
+                      "region":  "전남권",
+                      "area":  "장성",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117350",
+                      "posted":  "2026-01-13",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "관광"
+                                 ],
+                      "target":  "여행사",
+                      "content":  "단체관광객 유치 인센티브"
+                  },
+                  {
+                      "id":  "biz-117337",
+                      "title":  "여수시 2026년 중소기업발전자금 지원계획 공고",
+                      "org":  "여수시청",
+                      "region":  "전남권",
+                      "area":  "여수",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117337",
+                      "posted":  "2026-01-12",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "중소기업",
+                      "content":  "중소기업발전자금 지원"
+                  },
+                  {
+                      "id":  "biz-117240",
+                      "title":  "2026년 소량수출 국제특송비 지원계획 공고",
+                      "org":  "전남지방우정청",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117240",
+                      "posted":  "2026-01-08",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "",
+                      "content":  "소량수출 국제특송비 지원"
+                  },
+                  {
+                      "id":  "biz-117149",
+                      "title":  "2026년 중소기업 육성자금(사회적경제 (특별)경영안정자금) 지원계획 공고",
+                      "org":  "전남중소기업일자리경제진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117149",
+                      "posted":  "2026-01-06",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "사회적경제기업",
+                      "content":  "중소기업 육성자금(특별 경영안정자금) 지원"
+                  },
+                  {
+                      "id":  "biz-117139",
+                      "title":  "2026년 수출 중소기업 통ㆍ 번역비 지원 신청 공고",
+                      "org":  "전라남도",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117139",
+                      "posted":  "2026-01-06",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "수출 중소기업",
+                      "content":  "통·번역비 지원"
+                  },
+                  {
+                      "id":  "biz-117147",
+                      "title":  "2026년 중소기업 육성자금(건설업 (특별)경영안정자금) 지원계획 공고",
+                      "org":  "전남중소기업일자리경제진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117147",
+                      "posted":  "2026-01-06",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "건설업체",
+                      "content":  "중소기업 육성자금(특별 경영안정자금) 지원"
+                  },
+                  {
+                      "id":  "biz-117146",
+                      "title":  "2026년 중소기업 육성자금(중소기업 경영안정자금) 지원계획 공고",
+                      "org":  "전남중소기업일자리경제진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117146",
+                      "posted":  "2026-01-06",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "분기별 상이",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "중소기업",
+                      "content":  "중소기업 육성자금(경영안정자금) 지원"
+                  },
+                  {
+                      "id":  "biz-117145",
+                      "title":  "2026년 중소기업 육성자금(중소유통업 구조개선자금) 지원계획 공고",
+                      "org":  "전남중소기업일자리경제진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117145",
+                      "posted":  "2026-01-06",
+                      "start":  "2026-01-05",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "중소유통업체",
+                      "content":  "중소기업 육성자금(구조개선자금) 지원"
+                  }
+              ]
+};</script>
+<script>
+const G = window.GRANTS || {updated:"", items:[]}, $ = id => document.getElementById(id), DAY = 864e5;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), WD = "일월화수목금토";
+const DATA = G.items.map(r => { const left = r.end ? Math.round((date(r.end)-today)/DAY) : null;
+  return {...r, left, open: !r.gone && (left === null || left >= 0), soon: r.start && date(r.start) > today, hay: [r.title,r.org,r.region,r.area,r.target,r.content,...r.fields].join(" ").toLowerCase()}; });
+const INIT = {q:"", org:"", region:"", status:"open", field:"", day:""};
+let S = {...INIT}, sort = "end", mode = "end", month = new Date(today.getFullYear(), today.getMonth(), 1);
+
+// 달력과 목록이 같은 조건을 쓰도록 필터는 한 곳에만 둔다
+const match = (r, useDay) => (S.status === "all" || r.open === (S.status === "open")) && (!S.region || r.region === S.region) && (!S.org || r.org === S.org)
+  && (!S.field || r.fields.includes(S.field)) && S.q.toLowerCase().split(/\s+/).every(w => r.hay.includes(w)) && (!useDay || !S.day || r[mode] === S.day);
+const buttons = (id, opts, cur) => { $(id).innerHTML = opts.map(([v,l]) => `<button ${id==="fields"?'class="chip" ':""}data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}</button>`).join(""); };
+const FIELDS = [...new Set(DATA.flatMap(r => r.fields))].map(f => [f, DATA.filter(r => r.fields.includes(f)).length]).sort((a,b) => b[1]-a[1]).map(x => [x[0],x[0]]);
+
+function calendar(){
+  const n = {}; DATA.filter(r => match(r,false)).forEach(r => { if (r[mode]) n[r[mode]] = (n[r[mode]]||0)+1; });
+  $("month").textContent = `${month.getFullYear()}년 ${month.getMonth()+1}월`;
+  const word = mode === "end" ? "마감" : "공고", last = new Date(month.getFullYear(), month.getMonth()+1, 0).getDate();
+  let h = [...WD].map(d => `<div class="dow">${d}</div>`).join("") + "<span></span>".repeat(month.getDay());
+  for (let i=1;i<=last;i++){ const d = new Date(month.getFullYear(), month.getMonth(), i), k = key(d), c = n[k]||0;
+    h += `<button class="day${+d===+today?" today":""}" data-k="${k}" aria-pressed="${S.day===k}" ${c||S.day===k?"":"disabled"} aria-label="${month.getMonth()+1}월 ${i}일 ${word} ${c}건">${i}<small>${c?c+"건":""}</small></button>`; }
+  $("days").innerHTML = h;
+  document.querySelectorAll("#calMode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v===mode));
+  $("calNote").textContent = mode === "end" ? "날짜를 누르면 그날 마감하는 공고만 봅니다." : "공고일이 없는 기관은 접수 시작일 기준입니다.";
+}
+function item(r){
+  const other = sort === "end" ? `공고 ${r.posted.replaceAll("-",".")}` : r.end ? `마감 ${r.end.replaceAll("-",".")}` : (r.period || "마감일 원문 확인");
+  return `<article><div class="meta"><span class="reg r${esc(r.region)}">${esc(r.region)}</span><span>${esc(r.org)}</span><span>${esc(sort === "end" && !r.end && r.period ? `${r.period} · ${other}` : other)}</span>${r.soon?`<b>${esc(r.start.slice(5).replace("-","월 ").replace(/\b0/g,""))}일 접수 시작</b>`:""}</div>
+  <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
+  <dl><dt>지원대상</dt><dd class="${r.target?"":"na"}">${esc(r.target||"공고 원문 확인")}</dd><dt>지원내용</dt><dd>${esc(r.content||"공고 원문 확인")}</dd><dt>지역</dt><dd>${esc(r.area)}</dd><dt>분야</dt><dd>${esc(r.fields.join(", "))}</dd></dl></article>`;
+}
+function list(){
+  const rows = DATA.filter(r => match(r,true)), far = "9999-99-99";
+  rows.sort((a,b) => sort === "posted" ? b.posted.localeCompare(a.posted) : (b.open-a.open) || (a.open ? (a.end||far).localeCompare(b.end||far) : b.end.localeCompare(a.end)) || b.posted.localeCompare(a.posted));
+  const groups = new Map(); rows.forEach(r => { const k = r[sort]||""; groups.has(k) ? groups.get(k).push(r) : groups.set(k,[r]); });
+  $("count").textContent = `${{open:"접수 중",closed:"마감",all:"전체"}[S.status]} ${rows.length}건`;
+  $("reset").hidden = Object.keys(INIT).every(k => S[k] === INIT[k]);
+  $("list").innerHTML = rows.length ? [...groups].map(([k,rs]) => {
+    const d = k && date(k), left = d ? Math.round((d-today)/DAY) : 0;
+    const tag = sort === "posted" ? "공고" : !k ? "" : left < 0 ? "마감됨" : left === 0 ? "오늘 마감" : `${left}일 남음`;
+    return `<section class="group"><div class="when"><strong>${d?`${d.getMonth()+1}월 ${d.getDate()}일`:"상시·소진 시"}</strong><span>${d?`${d.getFullYear()}년 ${WD[d.getDay()]}요일`:"정해진 마감일 없음"}</span><span class="left${sort==="end"&&k&&left>=0&&left<=3?" hot":""}">${tag}</span></div><div>${rs.map(item).join("")}</div></section>`; }).join("")
+    : `<div class="empty">조건에 맞는 공고가 없습니다. 검색어나 필터를 바꿔 보세요.</div>`;
+}
+function render(){
+  buttons("region", [["","전체"],["광주권","광주권"],["전남권","전남권"],["공통","공통"],["전국","전국"]], S.region);
+  buttons("status", [["open","접수 중"],["closed","마감"],["all","전체"]], S.status);
+  buttons("fields", [["","전체 분야"],...FIELDS], S.field);
+  calendar(); list();
+}
+const pick = (id, k) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S[k] = b.dataset.v; const x = $(id).scrollLeft; render(); $(id).scrollLeft = x; [...$(id).children].find(c => c.dataset.v === S[k]).focus({preventScroll:true}); });
+pick("region","region"); pick("status","status"); pick("fields","field");
+[...new Set(DATA.map(r => r.org))].sort((a,b) => a.localeCompare(b,"ko")).forEach(o => $("org").add(new Option(o,o)));
+$("org").onchange = e => { S.org = e.target.value; render(); };
+$("sort").onchange = e => { sort = e.target.value; list(); };
+$("q").oninput = e => { S.q = e.target.value.trim(); calendar(); list(); };
+$("calMode").onclick = e => { const b = e.target.closest("button"); if (b) { mode = b.dataset.v; S.day = ""; calendar(); list(); } };
+$("days").onclick = e => { const b = e.target.closest(".day"); if (!b) return; S.day = S.day === b.dataset.k ? "" : b.dataset.k; calendar(); list(); if (innerWidth <= 860) $("count").scrollIntoView({block:"start"}); };
+$("prev").onclick = () => { month = new Date(month.getFullYear(), month.getMonth()-1, 1); calendar(); };
+$("next").onclick = () => { month = new Date(month.getFullYear(), month.getMonth()+1, 1); calendar(); };
+$("reset").onclick = () => { S = {...INIT}; $("q").value = ""; $("org").value = ""; render(); };
+const op = DATA.filter(r => r.open), soon = op.filter(r => r.left !== null && r.left <= 7).length;
+$("lead").textContent = `지금 접수 중인 공고 ${op.length}건, 그중 ${soon}건이 7일 안에 마감됩니다. 정해진 마감일이 없는 공고는 ${op.filter(r => !r.end).length}건입니다.`;
+$("updated").textContent = `공고 수집: ${G.updated}`;
+render();
+</script>
+</body>
+</html>
