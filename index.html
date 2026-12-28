@@ -60,9 +60,18 @@ article h3 a{color:inherit;text-decoration:none}article h3 a:hover{text-decorati
 dl{display:grid;grid-template-columns:68px minmax(0,1fr);gap:3px 10px;margin:0;font-size:15px}
 dt{color:var(--sub)}dd{margin:0}.na{color:var(--sub)}
 .empty{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:36px 20px;text-align:center}
+.pick{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
+.pick input{width:18px;height:18px;margin:0;accent-color:var(--key);cursor:pointer}
+.pick:has(input:checked){border-color:var(--key);box-shadow:inset 0 0 0 1px var(--key);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:flex-end}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:2px solid var(--key);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}.bar b{margin-right:auto}.bar[hidden]{display:none}
+.xls{border:0;border-radius:8px;min-height:44px;padding:0 18px;background:var(--key);color:var(--on-key);font-weight:700}
+body.picking{padding-bottom:84px}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--sub)}footer p{margin:0 0 4px}
 @media(max-width:860px){header.wrap{padding-top:22px;padding-bottom:16px}h1{font-size:25px}.layout{grid-template-columns:minmax(0,1fr);gap:20px}aside{position:static}
 .group{grid-template-columns:minmax(0,1fr);gap:12px}.when{position:static;display:flex;align-items:baseline;gap:8px}.when .left{margin:0}
+.bar .wrap{gap:4px 14px}.bar .xls{flex:1 0 100%}body.picking{padding-bottom:128px}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:3px 20px}.chip{flex:none;min-height:40px}.row input{flex-basis:100%}.row select{flex:1}}
 </style>
 </head>
@@ -85,13 +94,14 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
     <div class="row"><div class="seg" id="region" role="group" aria-label="지역"></div><div class="seg" id="status" role="group" aria-label="접수 상태"></div></div>
     <div class="chips" id="fields" role="group" aria-label="분야"></div>
   </div>
-  <div class="count"><b id="count" aria-live="polite"></b><button class="reset" id="reset" hidden>조건 초기화</button></div>
+  <div class="count"><b id="count" aria-live="polite"></b><span class="acts"><button class="reset" id="pickAll"></button><button class="reset" id="reset" hidden>조건 초기화</button></span></div>
   <div id="list"></div>
 </main>
 </div>
 <footer><div class="wrap"><p id="updated"></p><p>마감 시각과 세부 자격은 반드시 공고 원문에서 확인하세요.</p><p>수집처: 광주테크노파크, 전남테크노파크, 전남정보문화산업진흥원, 전남바이오진흥원, 기업마당(전남광주), K-Startup(전남광주), IRIS</p></div></footer>
+<div class="bar" id="bar" role="region" aria-label="선택한 공고" hidden><div class="wrap"><b id="picked" aria-live="polite"></b><button class="reset" id="onlyPicked"></button><button class="reset" id="clearPicked">선택 해제</button><button class="xls" id="xls">엑셀 다운로드</button></div></div>
 <script>window.GRANTS = {
-    "updated":  "2026-12-28 13:49",
+    "updated":  "2026-12-28 14:18",
     "items":  [
                   {
                       "id":  "gjtp-2281",
@@ -105,6 +115,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-13",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -123,6 +136,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "수요조사"
                                  ],
@@ -141,6 +157,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-06",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "스마트공장·AX"
                                  ],
@@ -159,6 +178,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "인증·시험"
@@ -178,6 +200,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -196,6 +221,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "컨설팅"
                                  ],
@@ -214,6 +242,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "스마트공장·AX"
                                  ],
@@ -232,6 +263,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "네트워크"
@@ -251,6 +285,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육"
                                  ],
@@ -269,6 +306,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육"
                                  ],
@@ -287,6 +327,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -305,6 +348,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -323,6 +369,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인증·시험"
                                  ],
@@ -341,6 +390,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육"
                                  ],
@@ -359,6 +411,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -377,6 +432,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -395,6 +453,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-18",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "기업당 최대 1,000만원 내외(1개사)",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품"
                                  ],
@@ -413,6 +474,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-04",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "수요조사",
                                      "R\u0026D"
@@ -432,6 +496,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-11-17",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "스마트공장·AX"
                                  ],
@@ -450,6 +517,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-11-04",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "스마트공장·AX",
                                      "컨설팅"
@@ -469,6 +539,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-12",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육"
                                  ],
@@ -487,6 +560,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-13",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "인증·시험"
@@ -506,6 +582,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "인증·시험"
@@ -525,6 +604,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-09-29",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -543,6 +625,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-23",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "수요조사"
                                  ],
@@ -561,6 +646,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "총 약 1억 6,000만원",
+                      "term":  "협약일로부터 3개월",
                       "fields":  [
                                      "창업·입주",
                                      "사업화·시제품"
@@ -580,6 +668,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-12",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "마케팅·수출",
@@ -600,6 +691,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-29",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "총 2억 4,000만원(기업당 최대 6,000만원)",
+                      "term":  "2027.1.1 ~ 2027.4.30(4개월)",
                       "fields":  [
                                      "사업화·시제품",
                                      "인증·시험",
@@ -620,6 +714,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-18",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "스마트공장·AX"
                                  ],
@@ -638,6 +735,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-13",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "프로그램별 최대 200만~7,000만원",
+                      "term":  "프로그램별 3~5개월",
                       "fields":  [
                                      "사업화·시제품",
                                      "스마트공장·AX",
@@ -658,6 +758,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-04",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "과제당 4,000만원 이내",
+                      "term":  "2026.11 ~ 2027.4(6개월)",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -676,6 +779,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-11-27",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "네트워크"
                                  ],
@@ -694,6 +800,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-11-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "기업당 4,000만원 이내",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "컨설팅"
@@ -713,6 +822,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-11-06",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D",
                                      "컨설팅"
@@ -732,6 +844,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-11-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "지식재산"
                                  ],
@@ -750,6 +865,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-11-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "스마트공장·AX"
                                  ],
@@ -768,6 +886,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "2026.11 ~ 2026.12.11",
                       "fields":  [
                                      "사업화·시제품"
                                  ],
@@ -786,6 +907,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-27",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "기업당 합산 최대 2,000만원",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출",
                                      "컨설팅"
@@ -805,6 +929,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-28",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "4,000만원",
+                      "term":  "2026.9 ~ 2027.4(6개월)",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -823,6 +950,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-23",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "네트워크"
                                  ],
@@ -841,6 +971,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-22",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "네트워크",
                                      "사업화·시제품"
@@ -860,6 +993,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-15",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "총 7,000만원(기업당 최대 7,000만원)",
+                      "term":  "협약일 ~ 2026.12.4",
                       "fields":  [
                                      "스마트공장·AX"
                                  ],
@@ -878,6 +1014,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-20",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품"
                                  ],
@@ -896,6 +1035,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-23",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "총 약 8억 3,000만원",
+                      "term":  "협약일로부터 5개월",
                       "fields":  [
                                      "창업·입주",
                                      "사업화·시제품"
@@ -915,6 +1057,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "스마트공장·AX"
                                  ],
@@ -933,6 +1078,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-16",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "마케팅·수출",
@@ -953,6 +1101,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-10-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "스마트공장·AX"
                                  ],
@@ -971,6 +1122,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-09-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D",
                                      "컨설팅"
@@ -990,6 +1144,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -1008,6 +1165,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-11-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "지식재산"
                                  ],
@@ -1026,6 +1186,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-09-23",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품"
                                  ],
@@ -1044,6 +1207,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-09-18",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "기업당 4,000만원 이내",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "컨설팅"
@@ -1063,6 +1229,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -1081,6 +1250,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -1099,6 +1271,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인증·시험"
                                  ],
@@ -1117,6 +1292,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인증·시험",
                                      "컨설팅"
@@ -1136,6 +1314,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "컨설팅"
                                  ],
@@ -1154,6 +1335,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-11-26",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -1172,6 +1356,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-26",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "보건복지부",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1190,6 +1377,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-02-01",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "해양수산부",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1208,6 +1398,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-25",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "기후에너지환경부",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1226,6 +1419,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-25",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "식품의약품안전처",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1244,6 +1440,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-22",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "산림청",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1262,6 +1461,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-22",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "산림청",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D",
                                      "지식재산"
@@ -1281,6 +1483,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-22",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "산림청",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1299,6 +1504,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-22",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "산림청",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1317,6 +1525,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-22",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "산림청",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1335,6 +1546,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-02-26",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "기후에너지환경부",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1353,6 +1567,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-06",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "다부처",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D",
                                      "스마트공장·AX"
@@ -1372,6 +1589,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-05",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "농촌진흥청",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D"
                                  ],
@@ -1390,6 +1610,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-02-02",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "기후에너지환경부",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D",
                                      "마케팅·수출"
@@ -1409,6 +1632,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -1423,10 +1649,13 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "area":  "식품융합클러스터 권역",
                       "url":  "https://jbf.kr/index.do?command=view\u0026wr_id=8569\u0026contentId=430",
                       "posted":  "2026-12-24",
-                      "start":  "",
+                      "start":  "2026-12-14",
                       "end":  "2027-01-08",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "R\u0026D",
                                      "사업화·시제품"
@@ -1442,10 +1671,13 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "area":  "전국",
                       "url":  "https://jbf.kr/index.do?command=view\u0026wr_id=8557\u0026contentId=430",
                       "posted":  "2026-12-10",
-                      "start":  "",
+                      "start":  "2026-12-07",
                       "end":  "2026-12-30",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "컨설팅",
                                      "자금·투자"
@@ -1465,6 +1697,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-19",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "순천시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "창업·입주"
                                  ],
@@ -1483,6 +1718,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-06",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "농수산"
                                  ],
@@ -1501,6 +1739,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-06",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "농수산"
                                  ],
@@ -1519,6 +1760,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-07",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -1537,6 +1781,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-08",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "농수산"
                                  ],
@@ -1555,6 +1802,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2027-01-19",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "농수산"
                                  ],
@@ -1573,6 +1823,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "스마트공장·AX"
@@ -1592,6 +1845,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "자금·투자"
@@ -1611,6 +1867,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "관광"
                                  ],
@@ -1629,6 +1888,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "사업별 상이",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "농수산"
                                  ],
@@ -1647,6 +1909,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육"
                                  ],
@@ -1665,6 +1930,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육"
                                  ],
@@ -1683,6 +1951,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "선착순 접수",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출",
                                      "농수산"
@@ -1702,6 +1973,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "상시 접수",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인"
                                  ],
@@ -1720,6 +1994,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "상시 접수",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -1738,6 +2015,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -1756,6 +2036,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인"
                                  ],
@@ -1774,6 +2057,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "농수산"
@@ -1793,6 +2079,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "모집 마감시",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육"
                                  ],
@@ -1811,6 +2100,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "관광"
                                  ],
@@ -1829,6 +2121,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육"
                                  ],
@@ -1847,6 +2142,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -1865,6 +2163,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -1883,6 +2184,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "모집 완료시",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -1901,6 +2205,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "상시 접수",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -1919,6 +2226,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "모집 완료시",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "마케팅·수출"
@@ -1938,6 +2248,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "관광"
                                  ],
@@ -1956,6 +2269,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -1974,6 +2290,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품",
                                      "인증·시험"
@@ -1993,6 +2312,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -2011,6 +2333,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "모집 완료시",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "컨설팅"
@@ -2030,6 +2355,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "자금·투자"
@@ -2049,6 +2377,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "모집 완료시",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -2067,6 +2398,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전남광주통합특별시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "관광"
                                  ],
@@ -2085,6 +2419,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "자금·투자"
@@ -2104,6 +2441,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "콘텐츠"
                                  ],
@@ -2122,6 +2462,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "모집 완료시",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "마케팅·수출"
@@ -2141,6 +2484,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "상시 접수",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "컨설팅"
                                  ],
@@ -2159,6 +2505,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시 까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "사업화·시제품"
                                  ],
@@ -2177,6 +2526,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "모집규모 충족시",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "마케팅·수출"
@@ -2196,6 +2548,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2214,6 +2569,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출",
                                      "컨설팅"
@@ -2233,6 +2591,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "인력·교육"
@@ -2252,6 +2613,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출",
                                      "농수산"
@@ -2271,6 +2635,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "자금·투자"
@@ -2290,6 +2657,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -2308,6 +2678,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "자금·투자"
@@ -2327,6 +2700,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -2345,6 +2721,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "컨설팅",
                                      "인력·교육"
@@ -2364,6 +2743,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자",
                                      "창업·입주"
@@ -2383,6 +2765,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출",
                                      "자금·투자"
@@ -2402,6 +2787,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2420,6 +2808,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2438,6 +2829,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2456,6 +2850,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "마케팅·수출"
@@ -2475,6 +2872,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "상시 접수",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인"
                                  ],
@@ -2493,6 +2893,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "선착순 접수",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육",
                                      "컨설팅"
@@ -2512,6 +2915,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "스마트공장·AX"
@@ -2531,6 +2937,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "선착순 접수",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "컨설팅",
                                      "인력·교육"
@@ -2550,6 +2959,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "인력·교육"
                                  ],
@@ -2568,6 +2980,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "매월 10일 18:00까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -2586,6 +3001,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2604,6 +3022,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2622,6 +3043,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "소상공인",
                                      "자금·투자"
@@ -2641,6 +3065,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "광주광역시",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자",
                                      "스마트공장·AX"
@@ -2660,6 +3087,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "관광"
                                  ],
@@ -2678,6 +3108,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2696,6 +3129,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -2714,6 +3150,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2732,6 +3171,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "마케팅·수출"
                                  ],
@@ -2750,6 +3192,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "예산 소진시까지",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2768,6 +3213,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "",
                       "period":  "분기별 상이",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
@@ -2786,11 +3234,35 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
                       "end":  "2026-12-31",
                       "period":  "",
                       "gone":  false,
+                      "gov":  "전라남도",
+                      "budget":  "",
+                      "term":  "",
                       "fields":  [
                                      "자금·투자"
                                  ],
                       "target":  "중소유통업체",
                       "content":  "중소기업 육성자금(구조개선자금) 지원"
+                  },
+                  {
+                      "id":  "iris-025677",
+                      "title":  "2027년도 미래감염병 mRNA항체치료제 개발지원사업 신규지원 대상과제 공고",
+                      "org":  "한국보건산업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025677\u0026ancmPrg=ancmIng",
+                      "posted":  "2026-12-28",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-27",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "질병관리청",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "R\u0026D"
+                                 ],
+                      "target":  "",
+                      "content":  "미래감염병 대응 mRNA 항체치료제 개발 신규과제. 마감일 14시까지 제출 완료 필요"
                   }
               ]
 };</script>
@@ -2802,11 +3274,14 @@ const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-$
 const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), WD = "일월화수목금토";
 const DATA = G.items.map(r => { const left = r.end ? Math.round((date(r.end)-today)/DAY) : null;
   return {...r, left, open: !r.gone && (left === null || left >= 0), soon: r.start && date(r.start) > today, hay: [r.title,r.org,r.region,r.area,r.target,r.content,...r.fields].join(" ").toLowerCase()}; });
+// 선택한 공고는 필터를 바꾸거나 페이지를 다시 열어도 유지한다
+const PICK = new Set(); let onlyPicked = false;
+try { JSON.parse(localStorage.getItem("picked") || "[]").forEach(id => DATA.some(r => r.id === id) && PICK.add(id)); } catch {}
 const INIT = {q:"", org:"", region:"", status:"open", field:"", day:""};
 let S = {...INIT}, sort = "end", mode = "end", month = new Date(today.getFullYear(), today.getMonth(), 1);
 
 // 달력과 목록이 같은 조건을 쓰도록 필터는 한 곳에만 둔다
-const match = (r, useDay) => (S.status === "all" || r.open === (S.status === "open")) && (!S.region || r.region === S.region) && (!S.org || r.org === S.org)
+const match = (r, useDay) => onlyPicked ? PICK.has(r.id) && (!useDay || !S.day || r[mode] === S.day) : (S.status === "all" || r.open === (S.status === "open")) && (!S.region || r.region === S.region) && (!S.org || r.org === S.org)
   && (!S.field || r.fields.includes(S.field)) && S.q.toLowerCase().split(/\s+/).every(w => r.hay.includes(w)) && (!useDay || !S.day || r[mode] === S.day);
 const buttons = (id, opts, cur) => { $(id).innerHTML = opts.map(([v,l]) => `<button ${id==="fields"?'class="chip" ':""}data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}</button>`).join(""); };
 const FIELDS = [...new Set(DATA.flatMap(r => r.fields))].map(f => [f, DATA.filter(r => r.fields.includes(f)).length]).sort((a,b) => b[1]-a[1]).map(x => [x[0],x[0]]);
@@ -2824,7 +3299,7 @@ function calendar(){
 }
 function item(r){
   const other = sort === "end" ? `공고 ${r.posted.replaceAll("-",".")}` : r.end ? `마감 ${r.end.replaceAll("-",".")}` : (r.period || "마감일 원문 확인");
-  return `<article><div class="meta"><span class="reg r${esc(r.region)}">${esc(r.region)}</span><span>${esc(r.org)}</span><span>${esc(sort === "end" && !r.end && r.period ? `${r.period} · ${other}` : other)}</span>${r.soon?`<b>${esc(r.start.slice(5).replace("-","월 ").replace(/\b0/g,""))}일 접수 시작</b>`:""}</div>
+  return `<article><div class="meta"><span class="reg r${esc(r.region)}">${esc(r.region)}</span><span>${esc(r.org)}</span><span>${esc(sort === "end" && !r.end && r.period ? `${r.period} · ${other}` : other)}</span>${r.soon?`<b>${esc(r.start.slice(5).replace("-","월 ").replace(/\b0/g,""))}일 접수 시작</b>`:""}<label class="pick"><input type="checkbox" data-id="${esc(r.id)}" aria-label="${esc(r.title)} 선택" ${PICK.has(r.id)?"checked":""}>선택</label></div>
   <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
   <dl><dt>지원대상</dt><dd class="${r.target?"":"na"}">${esc(r.target||"공고 원문 확인")}</dd><dt>지원내용</dt><dd>${esc(r.content||"공고 원문 확인")}</dd><dt>지역</dt><dd>${esc(r.area)}</dd><dt>분야</dt><dd>${esc(r.fields.join(", "))}</dd></dl></article>`;
 }
@@ -2832,13 +3307,69 @@ function list(){
   const rows = DATA.filter(r => match(r,true)), far = "9999-99-99";
   rows.sort((a,b) => sort === "posted" ? b.posted.localeCompare(a.posted) : (b.open-a.open) || (a.open ? (a.end||far).localeCompare(b.end||far) : b.end.localeCompare(a.end)) || b.posted.localeCompare(a.posted));
   const groups = new Map(); rows.forEach(r => { const k = r[sort]||""; groups.has(k) ? groups.get(k).push(r) : groups.set(k,[r]); });
-  $("count").textContent = `${{open:"접수 중",closed:"마감",all:"전체"}[S.status]} ${rows.length}건`;
+  $("count").textContent = onlyPicked ? `선택한 공고 ${rows.length}건` : `${{open:"접수 중",closed:"마감",all:"전체"}[S.status]} ${rows.length}건`;
   $("reset").hidden = Object.keys(INIT).every(k => S[k] === INIT[k]);
+  shown = rows; bar();
   $("list").innerHTML = rows.length ? [...groups].map(([k,rs]) => {
     const d = k && date(k), left = d ? Math.round((d-today)/DAY) : 0;
     const tag = sort === "posted" ? "공고" : !k ? "" : left < 0 ? "마감됨" : left === 0 ? "오늘 마감" : `${left}일 남음`;
     return `<section class="group"><div class="when"><strong>${d?`${d.getMonth()+1}월 ${d.getDate()}일`:"상시·소진 시"}</strong><span>${d?`${d.getFullYear()}년 ${WD[d.getDay()]}요일`:"정해진 마감일 없음"}</span><span class="left${sort==="end"&&k&&left>=0&&left<=3?" hot":""}">${tag}</span></div><div>${rs.map(item).join("")}</div></section>`; }).join("")
     : `<div class="empty">조건에 맞는 공고가 없습니다. 검색어나 필터를 바꿔 보세요.</div>`;
+}
+let shown = [];
+function bar(){
+  const n = PICK.size, all = shown.length && shown.every(r => PICK.has(r.id));
+  $("bar").hidden = !n; document.body.classList.toggle("picking", !!n);
+  $("picked").textContent = `${n}건 선택`; $("onlyPicked").textContent = onlyPicked ? "전체 목록 보기" : "선택한 것만 보기";
+  $("pickAll").hidden = onlyPicked || !shown.length; $("pickAll").textContent = all ? `보이는 ${shown.length}건 선택 해제` : `보이는 ${shown.length}건 모두 선택`;
+  try { localStorage.setItem("picked", JSON.stringify([...PICK])); } catch {}
+}
+
+/* ---------- 엑셀(.xlsx) 만들기: 외부 라이브러리 없이 브라우저 안에서 처리 ---------- */
+const NONE = "원문 확인", dot = s => s.replaceAll("-", ".");
+const COLS = [["부처",24],["사업명",48],["사업비",26],["사업기간",26],["공고일",13],["사업신청일",27],["공고 요약",70]];
+const cells = r => [r.gov || `${r.org}(공고기관)`, r.title, r.budget || NONE, r.term || NONE, r.posted,
+  r.start && r.end ? (r.start === r.end ? dot(r.end) : `${dot(r.start)} ~ ${dot(r.end)}`) : r.end ? `~ ${dot(r.end)}` : r.period || NONE,
+  `지원대상: ${r.target || NONE}\n지원내용: ${r.content || NONE}`];
+const xml = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const serial = s => { const [y,m,d] = s.split("-").map(Number); return Date.UTC(y, m-1, d)/DAY + 25569; };
+function zip(files){ // 압축 없이 묶는 ZIP
+  const enc = new TextEncoder(), T = Array.from({length:256}, (_,n) => { for (let k=0;k<8;k++) n = n&1 ? 0xEDB88320^(n>>>1) : n>>>1; return n>>>0; });
+  const crc = b => { let c = ~0; for (const x of b) c = T[(c^x)&255]^(c>>>8); return ~c>>>0; };
+  const t = ((now.getFullYear()-1980)<<25 | (now.getMonth()+1)<<21 | now.getDate()<<16)>>>0, parts = [], dir = []; let at = 0;
+  for (const [name, text] of files) {
+    const n = enc.encode(name), b = enc.encode(text), h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46)), sum = crc(b);
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x800,true); h.setUint32(10,t,true); h.setUint32(14,sum,true); h.setUint32(18,b.length,true); h.setUint32(22,b.length,true); h.setUint16(26,n.length,true);
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x800,true); c.setUint32(12,t,true); c.setUint32(16,sum,true); c.setUint32(20,b.length,true); c.setUint32(24,b.length,true); c.setUint16(28,n.length,true); c.setUint32(42,at,true);
+    parts.push(h.buffer, n, b); dir.push(c.buffer, n); at += 30 + n.length + b.length;
+  }
+  const size = dir.reduce((a,x) => a + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,size,true); e.setUint32(16,at,true);
+  return new Blob([...parts, ...dir, e.buffer], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function workbook(rows){
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS = "http://schemas.openxmlformats.org/", M = `xmlns="${NS}spreadsheetml/2006/main"`, R = `${NS}officeDocument/2006/relationships`, P = `${NS}package/2006/`, L = "ABCDEFG";
+  const str = (ref, v, st) => `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
+  const lines = (v, w) => v.split("\n").reduce((a,x) => a + Math.max(1, Math.ceil([...x].reduce((n,c) => n + (c > "\u00ff" ? 2 : 1), 0) / (w-2))), 0);
+  const body = rows.map((r,i) => { const v = cells(r), n = i+2, ht = Math.min(400, Math.max(...v.map((x,j) => lines(x, COLS[j][1]))) * 17 + 6);
+    return `<row r="${n}" ht="${ht}" customHeight="1">${v.map((x,j) => j === 4 ? `<c r="E${n}" s="3"><v>${serial(x)}</v></c>` : str(L[j]+n, x, j === 1 ? 4 : 2)).join("")}</row>`; }).join("");
+  const sheet = `${H}<worksheet ${M} xmlns:r="${R}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${COLS.map((c,i) => `<col min="${i+1}" max="${i+1}" width="${c[1]}" customWidth="1"/>`).join("")}</cols><sheetData><row r="1" ht="24" customHeight="1">${COLS.map((c,i) => str(L[i]+1, c[0], 1)).join("")}</row>${body}</sheetData><autoFilter ref="A1:G${rows.length+1}"/><hyperlinks>${rows.map((r,i) => `<hyperlink ref="B${i+2}" r:id="rId${i+1}"/>`).join("")}</hyperlinks><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>`;
+  const font = x => `<font>${x}<name val="맑은 고딕"/><family val="2"/></font>`, line = ["left","right","top","bottom"].map(s => `<${s} style="thin"><color rgb="FFD6DFDC"/></${s}>`).join("") + "<diagonal/>", al = (h="") => `<alignment ${h}vertical="top" wrapText="1"/>`;
+  const styles = `${H}<styleSheet ${M}><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\.mm\\.dd"/></numFmts><fonts count="3">${font('<sz val="10"/>')}${font('<b/><sz val="10"/><color rgb="FFFFFFFF"/>')}${font('<u/><sz val="10"/><color rgb="FF0B5D4B"/>')}</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B5D4B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${line}</border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1">${al()}</xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1">${al('horizontal="center" ')}</xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1">${al()}</xf></cellXfs></styleSheet>`;
+  const rel = (id, type, target, ext="") => `<Relationship Id="${id}" Type="${R}/${type}" Target="${xml(target)}"${ext}/>`, rels = x => `${H}<Relationships xmlns="${P}relationships">${x}</Relationships>`, CT = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+  return zip([
+    ["[Content_Types].xml", `${H}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`],
+    ["_rels/.rels", rels(rel("rId1","officeDocument","xl/workbook.xml"))],
+    ["xl/workbook.xml", `${H}<workbook ${M} xmlns:r="${R}"><sheets><sheet name="선택 공고" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'선택 공고'!$A$1:$G$${rows.length+1}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">'선택 공고'!$1:$1</definedName></definedNames></workbook>`],
+    ["xl/_rels/workbook.xml.rels", rels(rel("rId1","worksheet","worksheets/sheet1.xml") + rel("rId2","styles","styles.xml"))],
+    ["xl/worksheets/sheet1.xml", sheet],
+    ["xl/worksheets/_rels/sheet1.xml.rels", rels(rows.map((r,i) => rel(`rId${i+1}`,"hyperlink",r.url,' TargetMode="External"')).join(""))],
+    ["xl/styles.xml", styles]]);
+}
+const pickedRows = () => DATA.filter(r => PICK.has(r.id)).sort((a,b) => b.open-a.open || (a.end||"9999").localeCompare(b.end||"9999"));
+function download(){
+  const a = document.createElement("a"), url = URL.createObjectURL(workbook(pickedRows()));
+  a.href = url; a.download = `지원사업_선택공고_${key(today).replaceAll("-","")}.xlsx`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 function render(){
   buttons("region", [["","전체"],["광주권","광주권"],["전남권","전남권"],["공통","공통"],["전국","전국"]], S.region);
@@ -2846,17 +3377,22 @@ function render(){
   buttons("fields", [["","전체 분야"],...FIELDS], S.field);
   calendar(); list();
 }
-const pick = (id, k) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S[k] = b.dataset.v; const x = $(id).scrollLeft; render(); $(id).scrollLeft = x; [...$(id).children].find(c => c.dataset.v === S[k]).focus({preventScroll:true}); });
+const pick = (id, k) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S[k] = b.dataset.v; onlyPicked = false; const x = $(id).scrollLeft; render(); $(id).scrollLeft = x; [...$(id).children].find(c => c.dataset.v === S[k]).focus({preventScroll:true}); });
 pick("region","region"); pick("status","status"); pick("fields","field");
 [...new Set(DATA.map(r => r.org))].sort((a,b) => a.localeCompare(b,"ko")).forEach(o => $("org").add(new Option(o,o)));
-$("org").onchange = e => { S.org = e.target.value; render(); };
+$("org").onchange = e => { S.org = e.target.value; onlyPicked = false; render(); };
 $("sort").onchange = e => { sort = e.target.value; list(); };
-$("q").oninput = e => { S.q = e.target.value.trim(); calendar(); list(); };
+$("q").oninput = e => { S.q = e.target.value.trim(); onlyPicked = false; calendar(); list(); };
 $("calMode").onclick = e => { const b = e.target.closest("button"); if (b) { mode = b.dataset.v; S.day = ""; calendar(); list(); } };
 $("days").onclick = e => { const b = e.target.closest(".day"); if (!b) return; S.day = S.day === b.dataset.k ? "" : b.dataset.k; calendar(); list(); if (innerWidth <= 860) $("count").scrollIntoView({block:"start"}); };
 $("prev").onclick = () => { month = new Date(month.getFullYear(), month.getMonth()-1, 1); calendar(); };
 $("next").onclick = () => { month = new Date(month.getFullYear(), month.getMonth()+1, 1); calendar(); };
-$("reset").onclick = () => { S = {...INIT}; $("q").value = ""; $("org").value = ""; render(); };
+$("reset").onclick = () => { onlyPicked = false; S = {...INIT}; $("q").value = ""; $("org").value = ""; render(); };
+$("list").addEventListener("change", e => { const id = e.target.dataset.id; if (!id) return; e.target.checked ? PICK.add(id) : PICK.delete(id); if (onlyPicked && !PICK.size) { onlyPicked = false; calendar(); list(); } else bar(); });
+$("pickAll").onclick = () => { const all = shown.every(r => PICK.has(r.id)); shown.forEach(r => all ? PICK.delete(r.id) : PICK.add(r.id)); list(); };
+$("onlyPicked").onclick = () => { onlyPicked = !onlyPicked; S.day = ""; calendar(); list(); $("count").scrollIntoView({block:"center"}); };
+$("clearPicked").onclick = () => { PICK.clear(); onlyPicked = false; calendar(); list(); };
+$("xls").onclick = download;
 const op = DATA.filter(r => r.open), soon = op.filter(r => r.left !== null && r.left <= 7).length;
 $("lead").textContent = `지금 접수 중인 공고 ${op.length}건, 그중 ${soon}건이 7일 안에 마감됩니다. 정해진 마감일이 없는 공고는 ${op.filter(r => !r.end).length}건입니다.`;
 $("updated").textContent = `공고 수집: ${G.updated}`;
