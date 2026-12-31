@@ -5,100 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>광주·전남 지원사업 공고</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#f3f6f5;--paper:#fff;--ink:#14231f;--sub:#51625d;--line:#d6dfdc;--soft:#e8eeec;--key:#0b5d4b;--on-key:#fff;--gj:#9a3b12;--gj-bg:#fbe9df;--jn:#0b5d4b;--jn-bg:#dcefe8;--co:#3d4a7a;--co-bg:#e5e8f5;--hot:#b3261e;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#101715;--paper:#18211e;--ink:#e8efec;--sub:#a3b3ad;--line:#2f3c38;--soft:#24302c;--key:#6cc9ae;--on-key:#0c1a16;--gj:#f2a981;--gj-bg:#3b2419;--jn:#7fd3ba;--jn-bg:#17372e;--co:#b0bcf0;--co-bg:#272d48;--hot:#ff9a90;color-scheme:dark}}
+:root{--bg:#f3f4f1;--paper:#fff;--ink:#161a18;--sub:#5b635f;--line:#e0e3dd;--soft:#edf0ea;--key:#1f66c1;--on-key:#fff;--ok:#157a2c;--ok-bg:#def5e1;--mid:#8a4b00;--mid-bg:#fdecc8;--hot:#b3261e;--hot-bg:#fde4e1;--idle:#4d5a66;--idle-bg:#e6ebf0;--gj:#9a3b12;--gj-bg:#fbe9df;--jn:#0b5d4b;--jn-bg:#dcefe8;--co:#3d4a7a;--co-bg:#e5e8f5;--shade:0 1px 3px rgba(20,30,25,.07);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121513;--paper:#1b1f1d;--ink:#eaeeeb;--sub:#a7b0ab;--line:#323835;--soft:#262c29;--key:#86b6f5;--on-key:#0d1a2b;--ok:#86dc97;--ok-bg:#183a20;--mid:#f3c67a;--mid-bg:#40300f;--hot:#ffa39a;--hot-bg:#4a1f1b;--idle:#b8c4cf;--idle-bg:#2b333a;--gj:#f2a981;--gj-bg:#3b2419;--jn:#7fd3ba;--jn-bg:#17372e;--co:#b0bcf0;--co-bg:#272d48;--shade:none;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--key);outline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-header.wrap{padding-top:32px;padding-bottom:20px}
-h1{margin:0;font-size:30px;line-height:1.25;letter-spacing:-.03em}
-.lead{margin:6px 0 0;color:var(--sub)}
-.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:64px}
-aside{position:sticky;top:16px;display:grid;gap:20px}
-.cal{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
-.seg{display:flex;background:var(--soft);border-radius:8px;padding:3px}
-.seg button{flex:1;border:0;background:none;border-radius:6px;min-height:36px;padding:0 12px;color:var(--sub);white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700}
-.month{display:flex;align-items:center;justify-content:space-between;margin:10px 0 4px;font-weight:700}
-.month button{width:40px;height:40px;border:0;background:none;border-radius:8px;font-size:20px}
-.month button:hover,.day:enabled:hover{background:var(--soft)}
-.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
-.dow{font-size:13px;color:var(--sub);padding:4px 0}
-.day{border:0;background:none;border-radius:8px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;color:var(--sub);font-variant-numeric:tabular-nums}
-.day:disabled{cursor:default}
-.day:enabled{color:var(--ink);font-weight:700}
-.day small{font-size:12px;color:var(--key);min-height:14px}
-.day.today{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.day[aria-pressed=true]{background:var(--key);color:var(--on-key)}.day[aria-pressed=true] small{color:inherit}
-.note{font-size:13px;color:var(--sub);margin:8px 0 0}
-.tools{display:grid;gap:12px;margin-bottom:20px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row input{flex:1 1 240px}
-.row input,.row select{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:0 12px;min-width:0}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:36px;padding:0 13px;font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.count{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}
-.count b{font-size:18px}
-.reset{border:0;background:none;color:var(--key);text-decoration:underline;text-underline-offset:3px;min-height:36px}
-.group{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;border-top:2px solid var(--ink);padding:14px 0 26px}
-.when{position:sticky;top:12px;align-self:start}
-.when strong{display:block;font-size:22px;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.when span{display:block;font-size:14px;color:var(--sub)}
-.when .left{font-weight:700;color:var(--key);margin-top:4px}.when .hot{color:var(--hot)}
-article{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
-article:last-child{margin:0;padding:0;border:0}
-article h3{margin:4px 0 8px;font-size:18px;line-height:1.4;letter-spacing:-.015em}
-article h3 a{color:inherit;text-decoration:none}article h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--sub)}
-.reg{border-radius:4px;padding:1px 7px;font-weight:700;font-size:13px}
-.r광주권{color:var(--gj);background:var(--gj-bg)}.r전남권{color:var(--jn);background:var(--jn-bg)}.r전국{color:var(--ink);background:var(--soft)}.r공통{color:var(--co);background:var(--co-bg)}
-dl{display:grid;grid-template-columns:68px minmax(0,1fr);gap:3px 10px;margin:0;font-size:15px}
-dt{color:var(--sub)}dd{margin:0}.na{color:var(--sub)}
-.empty{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:36px 20px;text-align:center}
-.pick{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
-.pick input{width:18px;height:18px;margin:0;accent-color:var(--key);cursor:pointer}
-.pick:has(input:checked){border-color:var(--key);box-shadow:inset 0 0 0 1px var(--key);font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px}
+.mark{flex:none;width:46px;height:46px;border-radius:10px;background:var(--key);color:var(--on-key);display:grid;place-content:center;text-align:center;font-weight:700;font-size:14px;line-height:1.2}
+h1{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.02em}
+.lead{margin:2px 0 0;color:var(--sub)}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 14px}
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shade)}
+.cal header{background:none;border:0;display:flex;align-items:flex-start;gap:6px;margin-bottom:6px}
+.cal h2{margin:0;font-size:16px;line-height:1.4}.cal p{margin:0;font-size:13px;color:var(--sub)}.cal header div{margin-right:auto}
+.nav{width:36px;height:36px;border:1px solid var(--line);background:var(--paper);border-radius:8px;font-size:18px;line-height:1}
+.nav:hover{background:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{font-size:12px;color:var(--sub);text-align:center}
+.day{position:relative;height:40px;border:0;border-radius:6px;background:var(--soft);padding:3px 6px;text-align:left;font-size:12px;line-height:1.3;color:var(--sub);display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums}
+.day:disabled{cursor:default}.day:enabled{color:var(--ink)}.day:enabled:hover{box-shadow:inset 0 0 0 1px var(--sub)}
+.day i{font-style:normal;align-self:flex-end;min-width:19px;padding:0 5px;border-radius:99px;font-size:11.5px;line-height:18px;font-weight:700;text-align:center;color:var(--paper);background:var(--key)}
+#calNew .day i{background:var(--ok)}.day.past i{background:var(--sub)}
+.day.today{box-shadow:inset 0 0 0 2px var(--key);color:var(--key);font-weight:700}
+.day[aria-pressed=true]{background:var(--ink);color:var(--bg)}.day[aria-pressed=true] i{background:var(--bg);color:var(--ink)}
+.seg{display:flex;background:var(--soft);border-radius:9px;padding:3px}
+.seg button{flex:1 0 auto;border:0;background:none;border-radius:7px;min-height:38px;padding:0 13px;color:var(--sub);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:var(--shade)}
+#calTab{display:none}
+.search{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:10px;padding:10px 0}
+.search input,.search select{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:0 12px;min-width:0}
+.search input{flex:1 1 220px}.search select{flex:0 1 auto;max-width:190px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:contents}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:36px;padding:0 13px;font-size:14px;white-space:nowrap}
+.chip:hover{border-color:var(--sub)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-top:8px}.count b{font-size:16px}
 .acts{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:flex-end}
+.reset{border:0;background:none;padding:0;color:var(--key);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+#list{display:grid;gap:10px;padding-bottom:56px}
+article{display:grid;grid-template-columns:76px minmax(0,1fr) 122px;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shade)}
+article:has(input:checked){border-color:var(--key);box-shadow:inset 0 0 0 1px var(--key)}
+.dd{align-self:start;border-radius:9px;padding:8px 4px;text-align:center;line-height:1.3;font-size:12px;background:var(--ok-bg);color:var(--ok);font-weight:500}
+.dd b{display:block;font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dd.hot{background:var(--hot-bg);color:var(--hot)}.dd.mid{background:var(--mid-bg);color:var(--mid)}.dd.idle{background:var(--idle-bg);color:var(--idle)}.dd.end{background:var(--soft);color:var(--sub)}
+article h3{margin:0;font-size:17px;line-height:1.45;letter-spacing:-.01em}
+article h3 a{color:inherit;text-decoration:none}article h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.new{display:inline-block;margin-right:6px;padding:0 6px;border-radius:4px;background:#c62f26;color:#fff;font-size:11px;line-height:18px;font-weight:700;vertical-align:2px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin:5px 0 10px;font-size:13px;color:var(--sub)}
+.meta .org{margin-right:4px;font-size:14px}.tag{border-radius:5px;padding:1px 7px;background:var(--soft)}
+.reg{font-weight:700}.r광주권{color:var(--gj);background:var(--gj-bg)}.r전남권{color:var(--jn);background:var(--jn-bg)}.r공통{color:var(--co);background:var(--co-bg)}.r전국{color:var(--ink)}
+dl{display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 12px;margin:0;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:14px}
+dt{color:var(--sub);font-weight:500}dd{margin:0}.na{color:var(--sub)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}.side b{color:var(--ink);font-weight:500}.side .soon{color:var(--key);font-weight:700}
+.pick{margin-top:auto;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:14px;cursor:pointer;white-space:nowrap}
+.pick:hover{background:var(--soft)}.pick input{width:18px;height:18px;margin:0;accent-color:var(--key);cursor:pointer}
+.empty{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:40px 20px;text-align:center}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:2px solid var(--key);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 .bar .wrap{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}.bar b{margin-right:auto}.bar[hidden]{display:none}
 .xls{border:0;border-radius:8px;min-height:44px;padding:0 18px;background:var(--key);color:var(--on-key);font-weight:700}
 body.picking{padding-bottom:84px}
-footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--sub)}footer p{margin:0 0 4px}
-@media(max-width:860px){header.wrap{padding-top:22px;padding-bottom:16px}h1{font-size:25px}.layout{grid-template-columns:minmax(0,1fr);gap:20px}aside{position:static}
-.group{grid-template-columns:minmax(0,1fr);gap:12px}.when{position:static;display:flex;align-items:baseline;gap:8px}.when .left{margin:0}
-.bar .wrap{gap:4px 14px}.bar .xls{flex:1 0 100%}body.picking{padding-bottom:128px}
-.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:3px 20px}.chip{flex:none;min-height:40px}.row input{flex-basis:100%}.row select{flex:1}}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:13px;color:var(--sub)}footer p{margin:0 0 4px}
+@media(max-width:860px){.wrap{padding:0 16px}header .wrap{padding-top:14px;padding-bottom:14px}h1{font-size:19px}.lead{font-size:14px;line-height:1.45}
+.cals{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}#calTab{display:flex}.cals:not(.new) #calNew,.cals.new #calEnd{display:none}.cal{padding:12px}
+.search{position:static;flex-wrap:wrap}.search input{flex:1 0 100%;font-size:16px}.search select{flex:1 1 0;max-width:none}.search .seg{flex:1 0 100%;order:1}
+#region{width:100%;overflow-x:auto}.seg button{padding:0 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:3px 16px;max-width:100vw}.chip{flex:none;min-height:40px}
+article{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px 12px}.dd b{font-size:16px}article h3{font-size:16px}
+dl{grid-column:1/-1}.body{display:contents}.head{min-width:0}.meta{margin-bottom:0}dl{margin-top:-2px}
+.side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 12px}.pick{margin:0 0 0 auto;min-height:42px}
+.bar .wrap{gap:4px 14px}.bar .xls{flex:1 0 100%}body.picking{padding-bottom:128px}}
 </style>
 </head>
 <body>
-<header class="wrap"><h1>광주·전남 지원사업 공고</h1><p class="lead" id="lead"></p></header>
-<div class="wrap layout">
-<aside>
-  <section class="cal" aria-label="공고 달력">
-    <div class="seg" id="calMode"><button data-v="end">마감일</button><button data-v="posted">공고일</button></div>
-    <div class="month"><button id="prev" aria-label="이전 달">‹</button><span id="month" aria-live="polite"></span><button id="next" aria-label="다음 달">›</button></div>
-    <div class="days" id="days"></div>
-    <p class="note" id="calNote"></p>
-  </section>
-</aside>
-<main>
-  <div class="tools">
-    <div class="row"><input id="q" type="search" placeholder="사업명, 시군, 지원내용 검색" aria-label="검색">
-      <select id="org" aria-label="기관"><option value="">전체 기관</option></select>
-      <select id="sort" aria-label="정렬"><option value="end">마감 빠른 순</option><option value="posted">최근 공고 순</option></select></div>
-    <div class="row"><div class="seg" id="region" role="group" aria-label="지역"></div><div class="seg" id="status" role="group" aria-label="접수 상태"></div></div>
-    <div class="chips" id="fields" role="group" aria-label="분야"></div>
+<header><div class="wrap"><div class="mark" aria-hidden="true">광주<br>전남</div><div><h1>광주·전남 지원사업 공고</h1><p class="lead" id="lead"></p></div></div></header>
+<main class="wrap">
+  <div class="cals" id="cals">
+    <div class="seg" id="calTab" role="group" aria-label="달력 종류"><button data-v="end" aria-pressed="true">마감 달력</button><button data-v="posted" aria-pressed="false">신규 달력</button></div>
+    <section class="cal" id="calNew" data-mode="posted"></section>
+    <section class="cal" id="calEnd" data-mode="end"></section>
   </div>
-  <div class="count"><b id="count" aria-live="polite"></b><span class="acts"><button class="reset" id="pickAll"></button><button class="reset" id="reset" hidden>조건 초기화</button></span></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="사업명, 시군, 지원내용 검색" aria-label="검색">
+    <div class="seg" id="status" role="group" aria-label="접수 상태"></div>
+    <select id="org" aria-label="기관"><option value="">전체 기관</option></select>
+    <select id="sort" aria-label="정렬"><option value="end">마감 빠른 순</option><option value="posted">최근 공고 순</option></select>
+  </div>
+  <div class="filters"><div class="seg" id="region" role="group" aria-label="지역"></div><div class="chips" id="fields" role="group" aria-label="분야"></div></div>
+  <div class="count" id="countRow"><b id="count" aria-live="polite"></b><span class="acts"><button class="reset" id="pickAll"></button><button class="reset" id="reset" hidden>조건 초기화</button></span></div>
   <div id="list"></div>
 </main>
-</div>
-<footer><div class="wrap"><p id="updated"></p><p>마감 시각과 세부 자격은 반드시 공고 원문에서 확인하세요.</p><p>수집처: 광주테크노파크, 전남테크노파크, 전남정보문화산업진흥원, 전남바이오진흥원, 기업마당(전남광주), K-Startup(전남광주), IRIS</p></div></footer>
+<footer><div class="wrap"><p id="updated"></p><p>NEW는 최근 7일 안에 올라온 공고입니다. 공고일이 없는 기관은 접수 시작일을 기준으로 합니다.</p><p>마감 시각과 세부 자격은 반드시 공고 원문에서 확인하세요.</p><p>수집처: 광주테크노파크, 전남테크노파크, 전남정보문화산업진흥원, 전남바이오진흥원, 기업마당(전남광주), K-Startup(전남광주), IRIS</p></div></footer>
 <div class="bar" id="bar" role="region" aria-label="선택한 공고" hidden><div class="wrap"><b id="picked" aria-live="polite"></b><button class="reset" id="onlyPicked"></button><button class="reset" id="clearPicked">선택 해제</button><button class="xls" id="xls">엑셀 다운로드</button></div></div>
 <script>window.GRANTS = {
     "updated":  "2026-12-31 09:24",
@@ -3441,51 +3443,54 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const date = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
 const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), WD = "일월화수목금토";
-const DATA = G.items.map(r => { const left = r.end ? Math.round((date(r.end)-today)/DAY) : null;
-  return {...r, left, open: !r.gone && (left === null || left >= 0), soon: r.start && date(r.start) > today, hay: [r.title,r.org,r.region,r.area,r.target,r.content,...r.fields].join(" ").toLowerCase()}; });
+const DATA = G.items.map(r => { const left = r.end ? Math.round((date(r.end)-today)/DAY) : null, open = !r.gone && (left === null || left >= 0);
+  return {...r, left, open, isNew: open && !!r.posted && (today-date(r.posted))/DAY <= 7, soon: r.start && date(r.start) > today, hay: [r.title,r.org,r.region,r.area,r.target,r.content,...r.fields].join(" ").toLowerCase()}; });
 // 선택한 공고는 필터를 바꾸거나 페이지를 다시 열어도 유지한다
 const PICK = new Set(); let onlyPicked = false;
 try { JSON.parse(localStorage.getItem("picked") || "[]").forEach(id => DATA.some(r => r.id === id) && PICK.add(id)); } catch {}
 const INIT = {q:"", org:"", region:"", status:"open", field:"", day:""};
-let S = {...INIT}, sort = "end", mode = "end", month = new Date(today.getFullYear(), today.getMonth(), 1);
+let S = {...INIT}, sort = "end", mode = "end", shown = [];
+const first = () => new Date(today.getFullYear(), today.getMonth(), 1), MONTH = {posted:first(), end:first()};
 
-// 달력과 목록이 같은 조건을 쓰도록 필터는 한 곳에만 둔다
-const match = (r, useDay) => onlyPicked ? PICK.has(r.id) && (!useDay || !S.day || r[mode] === S.day) : (S.status === "all" || r.open === (S.status === "open")) && (!S.region || r.region === S.region) && (!S.org || r.org === S.org)
-  && (!S.field || r.fields.includes(S.field)) && S.q.toLowerCase().split(/\s+/).every(w => r.hay.includes(w)) && (!useDay || !S.day || r[mode] === S.day);
+// 달력과 목록이 같은 조건을 쓰도록 필터는 한 곳에만 둔다. 날짜를 고르면 접수 상태와 상관없이 그날 공고를 모두 보여 준다.
+const base = r => onlyPicked ? PICK.has(r.id) : (!S.region || r.region === S.region) && (!S.org || r.org === S.org) && (!S.field || r.fields.includes(S.field)) && S.q.toLowerCase().split(/\s+/).every(w => r.hay.includes(w));
+const inState = r => onlyPicked || S.status === "all" || (S.status === "new" ? r.isNew : r.open === (S.status === "open"));
+const match = r => base(r) && (S.day ? r[mode] === S.day : inState(r));
 const buttons = (id, opts, cur) => { $(id).innerHTML = opts.map(([v,l]) => `<button ${id==="fields"?'class="chip" ':""}data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}</button>`).join(""); };
 const FIELDS = [...new Set(DATA.flatMap(r => r.fields))].map(f => [f, DATA.filter(r => r.fields.includes(f)).length]).sort((a,b) => b[1]-a[1]).map(x => [x[0],x[0]]);
 
-function calendar(){
-  const n = {}; DATA.filter(r => match(r,false)).forEach(r => { if (r[mode]) n[r[mode]] = (n[r[mode]]||0)+1; });
-  $("month").textContent = `${month.getFullYear()}년 ${month.getMonth()+1}월`;
-  const word = mode === "end" ? "마감" : "공고", last = new Date(month.getFullYear(), month.getMonth()+1, 0).getDate();
-  let h = [...WD].map(d => `<div class="dow">${d}</div>`).join("") + "<span></span>".repeat(month.getDay());
-  for (let i=1;i<=last;i++){ const d = new Date(month.getFullYear(), month.getMonth(), i), k = key(d), c = n[k]||0;
-    h += `<button class="day${+d===+today?" today":""}" data-k="${k}" aria-pressed="${S.day===k}" ${c||S.day===k?"":"disabled"} aria-label="${month.getMonth()+1}월 ${i}일 ${word} ${c}건">${i}<small>${c?c+"건":""}</small></button>`; }
-  $("days").innerHTML = h;
-  document.querySelectorAll("#calMode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v===mode));
-  $("calNote").textContent = mode === "end" ? "날짜를 누르면 그날 마감하는 공고만 봅니다." : "공고일이 없는 기관은 접수 시작일 기준입니다.";
+function drawCal(box){
+  const m = box.dataset.mode, mo = MONTH[m], y = mo.getFullYear(), mm = mo.getMonth(), word = m === "end" ? "마감" : "신규", n = {};
+  DATA.filter(base).forEach(r => { if (r[m]) n[r[m]] = (n[r[m]]||0)+1; });
+  let h = [...WD].map(d => `<div class="dow">${d}</div>`).join("") + "<span></span>".repeat(mo.getDay());
+  for (let i=1, last=new Date(y, mm+1, 0).getDate(); i<=last; i++){ const d = new Date(y, mm, i), k = key(d), c = n[k]||0, on = mode === m && S.day === k;
+    h += `<button class="day${+d===+today?" today":""}${m==="end"&&d<today?" past":""}" data-k="${k}" aria-pressed="${on}" ${c||on?"":"disabled"} aria-label="${mm+1}월 ${i}일 ${word} ${c}건">${i}${c?`<i>${c}</i>`:""}</button>`; }
+  box.innerHTML = `<header><div><h2>${word} 공고 달력 · ${y}년 ${mm+1}월</h2><p>${m==="end"?"날짜를 누르면 그날 마감하는 공고만 봅니다":"날짜를 누르면 그날 올라온 공고만 봅니다"}</p></div><button class="nav" data-step="-1" aria-label="이전 달">‹</button><button class="nav" data-step="1" aria-label="다음 달">›</button></header><div class="days">${h}</div>`;
+}
+const calendar = () => { drawCal($("calNew")); drawCal($("calEnd")); };
+const md = s => { const d = date(s); return `${d.getMonth()+1}.${d.getDate()}`; };
+function badge(r){
+  if (!r.open) return ["end", "마감", r.end ? `${md(r.end)} 마감` : "접수 종료"];
+  if (r.end) return [r.left <= 3 ? "hot" : r.left <= 7 ? "mid" : "", r.left ? `D-${r.left}` : "오늘", `${md(r.end)} 마감`];
+  const p = r.period || "";
+  return ["idle", ...(/상시/.test(p) ? ["상시","접수"] : /소진/.test(p) ? ["소진 시","마감"] : /선착순/.test(p) ? ["선착순","접수"] : p ? ["수시", p] : ["미정","원문 확인"])];
 }
 function item(r){
-  const other = sort === "end" ? `공고 ${r.posted.replaceAll("-",".")}` : r.end ? `마감 ${r.end.replaceAll("-",".")}` : (r.period || "마감일 원문 확인");
-  return `<article><div class="meta"><span class="reg r${esc(r.region)}">${esc(r.region)}</span><span>${esc(r.org)}</span><span>${esc(sort === "end" && !r.end && r.period ? `${r.period} · ${other}` : other)}</span>${r.soon?`<b>${esc(r.start.slice(5).replace("-","월 ").replace(/\b0/g,""))}일 접수 시작</b>`:""}<label class="pick"><input type="checkbox" data-id="${esc(r.id)}" aria-label="${esc(r.title)} 선택" ${PICK.has(r.id)?"checked":""}>선택</label></div>
-  <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
-  <dl><dt>지원대상</dt><dd class="${r.target?"":"na"}">${esc(r.target||"공고 원문 확인")}</dd><dt>지원내용</dt><dd>${esc(r.content||"공고 원문 확인")}</dd><dt>지역</dt><dd>${esc(r.area)}</dd><dt>분야</dt><dd>${esc(r.fields.join(", "))}</dd></dl></article>`;
+  const [cls, big, small] = badge(r), d = s => s.replaceAll("-",".");
+  return `<article><div class="dd ${cls}"><b>${big}</b>${esc(small)}</div><div class="body"><div class="head"><h3>${r.isNew?'<span class="new">NEW</span>':""}<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
+  <div class="meta"><span class="org">${esc(r.org)}</span><span class="tag reg r${esc(r.region)}">${esc(r.region)}</span>${r.area && r.area !== r.region ? `<span class="tag">${esc(r.area)}</span>` : ""}${r.fields.map(f => `<span class="tag">${esc(f)}</span>`).join("")}</div></div>
+  <dl><dt>지원대상</dt><dd class="${r.target?"":"na"}">${esc(r.target||"공고 원문 확인")}</dd><dt>지원내용</dt><dd>${esc(r.content||"공고 원문 확인")}</dd>${r.budget?`<dt>사업비</dt><dd>${esc(r.budget)}</dd>`:""}</dl></div>
+  <div class="side">${r.posted?`<span>공고 <b>${d(r.posted)}</b></span>`:""}<span>마감 <b>${r.end?d(r.end):esc(r.period||"원문 확인")}</b></span>${r.soon?`<span class="soon">${md(r.start)} 접수 시작</span>`:""}<label class="pick"><input type="checkbox" data-id="${esc(r.id)}" aria-label="${esc(r.title)} 선택" ${PICK.has(r.id)?"checked":""}>선택</label></div></article>`;
 }
 function list(){
-  const rows = DATA.filter(r => match(r,true)), far = "9999-99-99";
+  const rows = DATA.filter(match), far = "9999-99-99";
   rows.sort((a,b) => sort === "posted" ? b.posted.localeCompare(a.posted) : (b.open-a.open) || (a.open ? (a.end||far).localeCompare(b.end||far) : b.end.localeCompare(a.end)) || b.posted.localeCompare(a.posted));
-  const groups = new Map(); rows.forEach(r => { const k = r[sort]||""; groups.has(k) ? groups.get(k).push(r) : groups.set(k,[r]); });
-  $("count").textContent = onlyPicked ? `선택한 공고 ${rows.length}건` : `${{open:"접수 중",closed:"마감",all:"전체"}[S.status]} ${rows.length}건`;
+  const dl = S.day && date(S.day);
+  $("count").textContent = (onlyPicked ? "선택한 공고" : dl ? `${dl.getMonth()+1}월 ${dl.getDate()}일 ${mode==="end"?"마감":"신규"}` : {new:"신규",open:"접수 중",closed:"마감",all:"전체"}[S.status]) + ` ${rows.length}건`;
   $("reset").hidden = Object.keys(INIT).every(k => S[k] === INIT[k]);
   shown = rows; bar();
-  $("list").innerHTML = rows.length ? [...groups].map(([k,rs]) => {
-    const d = k && date(k), left = d ? Math.round((d-today)/DAY) : 0;
-    const tag = sort === "posted" ? "공고" : !k ? "" : left < 0 ? "마감됨" : left === 0 ? "오늘 마감" : `${left}일 남음`;
-    return `<section class="group"><div class="when"><strong>${d?`${d.getMonth()+1}월 ${d.getDate()}일`:"상시·소진 시"}</strong><span>${d?`${d.getFullYear()}년 ${WD[d.getDay()]}요일`:"정해진 마감일 없음"}</span><span class="left${sort==="end"&&k&&left>=0&&left<=3?" hot":""}">${tag}</span></div><div>${rs.map(item).join("")}</div></section>`; }).join("")
-    : `<div class="empty">조건에 맞는 공고가 없습니다. 검색어나 필터를 바꿔 보세요.</div>`;
+  $("list").innerHTML = rows.map(item).join("") || `<div class="empty">조건에 맞는 공고가 없습니다. 검색어나 필터를 바꿔 보세요.</div>`;
 }
-let shown = [];
 function bar(){
   const n = PICK.size, all = shown.length && shown.every(r => PICK.has(r.id));
   $("bar").hidden = !n; document.body.classList.toggle("picking", !!n);
@@ -3541,29 +3546,31 @@ function download(){
   a.href = url; a.download = `지원사업_선택공고_${key(today).replaceAll("-","")}.xlsx`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 function render(){
-  buttons("region", [["","전체"],["광주권","광주권"],["전남권","전남권"],["공통","공통"],["전국","전국"]], S.region);
-  buttons("status", [["open","접수 중"],["closed","마감"],["all","전체"]], S.status);
+  buttons("region", [["","전체 지역"],["광주권","광주권"],["전남권","전남권"],["공통","공통"],["전국","전국"]], S.region);
+  buttons("status", [["new","신규"],["open","접수 중"],["all","전체"],["closed","마감"]], S.day || onlyPicked ? null : S.status);
   buttons("fields", [["","전체 분야"],...FIELDS], S.field);
   calendar(); list();
 }
-const pick = (id, k) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S[k] = b.dataset.v; onlyPicked = false; const x = $(id).scrollLeft; render(); $(id).scrollLeft = x; [...$(id).children].find(c => c.dataset.v === S[k]).focus({preventScroll:true}); });
+const pick = (id, k) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S[k] = b.dataset.v; if (k === "status") S.day = ""; onlyPicked = false; const x = $(id).scrollLeft; render(); $(id).scrollLeft = x; [...$(id).children].find(c => c.dataset.v === S[k]).focus({preventScroll:true}); });
 pick("region","region"); pick("status","status"); pick("fields","field");
 [...new Set(DATA.map(r => r.org))].sort((a,b) => a.localeCompare(b,"ko")).forEach(o => $("org").add(new Option(o,o)));
 $("org").onchange = e => { S.org = e.target.value; onlyPicked = false; render(); };
 $("sort").onchange = e => { sort = e.target.value; list(); };
-$("q").oninput = e => { S.q = e.target.value.trim(); onlyPicked = false; calendar(); list(); };
-$("calMode").onclick = e => { const b = e.target.closest("button"); if (b) { mode = b.dataset.v; S.day = ""; calendar(); list(); } };
-$("days").onclick = e => { const b = e.target.closest(".day"); if (!b) return; S.day = S.day === b.dataset.k ? "" : b.dataset.k; calendar(); list(); if (innerWidth <= 860) $("count").scrollIntoView({block:"start"}); };
-$("prev").onclick = () => { month = new Date(month.getFullYear(), month.getMonth()-1, 1); calendar(); };
-$("next").onclick = () => { month = new Date(month.getFullYear(), month.getMonth()+1, 1); calendar(); };
+$("q").oninput = e => { S.q = e.target.value.trim(); onlyPicked = false; render(); };
+$("calTab").onclick = e => { const b = e.target.closest("button"); if (!b) return; $("cals").classList.toggle("new", b.dataset.v === "posted"); [...$("calTab").children].forEach(x => x.setAttribute("aria-pressed", x === b)); };
+$("cals").addEventListener("click", e => {
+  const box = e.target.closest(".cal"), nav = e.target.closest(".nav"), b = e.target.closest(".day"); if (!box) return; const m = box.dataset.mode;
+  if (nav) { const step = +nav.dataset.step; MONTH[m] = new Date(MONTH[m].getFullYear(), MONTH[m].getMonth()+step, 1); drawCal(box); box.querySelector(`[data-step="${step}"]`).focus(); }
+  if (b) { const k = b.dataset.k, off = mode === m && S.day === k; mode = m; S.day = off ? "" : k; render(); box.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true}); if (!off && innerWidth <= 860) $("countRow").scrollIntoView({block:"start"}); }
+});
 $("reset").onclick = () => { onlyPicked = false; S = {...INIT}; $("q").value = ""; $("org").value = ""; render(); };
-$("list").addEventListener("change", e => { const id = e.target.dataset.id; if (!id) return; e.target.checked ? PICK.add(id) : PICK.delete(id); if (onlyPicked && !PICK.size) { onlyPicked = false; calendar(); list(); } else bar(); });
+$("list").addEventListener("change", e => { const id = e.target.dataset.id; if (!id) return; e.target.checked ? PICK.add(id) : PICK.delete(id); if (onlyPicked && !PICK.size) { onlyPicked = false; render(); } else bar(); });
 $("pickAll").onclick = () => { const all = shown.every(r => PICK.has(r.id)); shown.forEach(r => all ? PICK.delete(r.id) : PICK.add(r.id)); list(); };
-$("onlyPicked").onclick = () => { onlyPicked = !onlyPicked; S.day = ""; calendar(); list(); $("count").scrollIntoView({block:"center"}); };
-$("clearPicked").onclick = () => { PICK.clear(); onlyPicked = false; calendar(); list(); };
+$("onlyPicked").onclick = () => { onlyPicked = !onlyPicked; S.day = ""; render(); $("countRow").scrollIntoView({block:"center"}); };
+$("clearPicked").onclick = () => { PICK.clear(); onlyPicked = false; render(); };
 $("xls").onclick = download;
 const op = DATA.filter(r => r.open), soon = op.filter(r => r.left !== null && r.left <= 7).length;
-$("lead").textContent = `지금 접수 중인 공고 ${op.length}건, 그중 ${soon}건이 7일 안에 마감됩니다. 정해진 마감일이 없는 공고는 ${op.filter(r => !r.end).length}건입니다.`;
+$("lead").textContent = `지금 접수 중인 공고 ${op.length}건, 그중 ${soon}건이 7일 안에 마감됩니다.`;
 $("updated").textContent = `공고 수집: ${G.updated}`;
 render();
 </script>
