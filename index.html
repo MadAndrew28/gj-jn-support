@@ -38,6 +38,11 @@ h1{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.02em}
 .seg button{flex:1 0 auto;border:0;background:none;border-radius:7px;min-height:38px;padding:0 13px;color:var(--sub);white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:var(--shade)}
 #calTab{display:none}
+.scope{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid var(--line)}
+.scope button{border:0;background:none;min-height:48px;padding:0 18px;font-size:17px;font-weight:500;color:var(--sub);border-bottom:3px solid transparent;margin-bottom:-1px}
+.scope button:hover{color:var(--ink)}.scope button[aria-pressed=true]{color:var(--key);border-color:var(--key);font-weight:700}
+.scope small{font-size:14px;font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
+.also{display:block;width:100%;margin:0 0 10px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--key);font-weight:500;text-align:left}.also:hover{background:var(--soft)}.also[hidden],.seg[hidden]{display:none}
 .search{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:10px;padding:10px 0}
 .search input,.search select{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:0 12px;min-width:0}
 .search input{flex:1 1 220px}.search select{flex:0 1 auto;max-width:190px}
@@ -71,7 +76,7 @@ dt{color:var(--sub);font-weight:500}dd{margin:0}.na{color:var(--sub)}
 .xls{border:0;border-radius:8px;min-height:44px;padding:0 18px;background:var(--key);color:var(--on-key);font-weight:700}
 body.picking{padding-bottom:84px}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:13px;color:var(--sub)}footer p{margin:0 0 4px}
-@media(max-width:860px){.wrap{padding:0 16px}header .wrap{padding-top:14px;padding-bottom:14px}h1{font-size:19px}.lead{font-size:14px;line-height:1.45}
+@media(max-width:860px){.scope{margin-top:8px}.scope button{flex:1;padding:0 6px;font-size:16px}.wrap{padding:0 16px}header .wrap{padding-top:14px;padding-bottom:14px}h1{font-size:19px}.lead{font-size:14px;line-height:1.45}
 .cals{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}#calTab{display:flex}.cals:not(.new) #calNew,.cals.new #calEnd{display:none}.cal{padding:12px}
 .search{position:static;flex-wrap:wrap}.search input{flex:1 0 100%;font-size:16px}.search select{flex:1 1 0;max-width:none}.search .seg{flex:1 0 100%;order:1}
 #region{width:100%;overflow-x:auto}.seg button{padding:0 8px}
@@ -85,6 +90,7 @@ dl{grid-column:1/-1}.body{display:contents}.head{min-width:0}.meta{margin-bottom
 <body>
 <header><div class="wrap"><div class="mark" aria-hidden="true">광주<br>전남</div><div><h1>광주·전남 지원사업 공고</h1><p class="lead" id="lead"></p></div></div></header>
 <main class="wrap">
+  <div class="scope" id="scope" role="group" aria-label="공고 범위"></div>
   <div class="cals" id="cals">
     <div class="seg" id="calTab" role="group" aria-label="달력 종류"><button data-v="end" aria-pressed="true">마감 달력</button><button data-v="posted" aria-pressed="false">신규 달력</button></div>
     <section class="cal" id="calNew" data-mode="posted"></section>
@@ -98,12 +104,13 @@ dl{grid-column:1/-1}.body{display:contents}.head{min-width:0}.meta{margin-bottom
   </div>
   <div class="filters"><div class="seg" id="region" role="group" aria-label="지역"></div><div class="chips" id="fields" role="group" aria-label="분야"></div></div>
   <div class="count" id="countRow"><b id="count" aria-live="polite"></b><span class="acts"><button class="reset" id="pickAll"></button><button class="reset" id="reset" hidden>조건 초기화</button></span></div>
+  <button class="also" id="also" hidden></button>
   <div id="list"></div>
 </main>
-<footer><div class="wrap"><p id="updated"></p><p>NEW는 최근 7일 안에 올라온 공고입니다. 공고일이 없는 기관은 접수 시작일을 기준으로 합니다.</p><p>마감 시각과 세부 자격은 반드시 공고 원문에서 확인하세요.</p><p>수집처: 광주테크노파크, 전남테크노파크, 전남정보문화산업진흥원, 전남바이오진흥원, 기업마당(전남광주), K-Startup(전남광주), IRIS</p></div></footer>
+<footer><div class="wrap"><p id="updated"></p><p>NEW는 최근 7일 안에 올라온 공고입니다. 공고일이 없는 기관은 접수 시작일을 기준으로 합니다.</p><p>마감 시각과 세부 자격은 반드시 공고 원문에서 확인하세요.</p><p>수집처: 광주테크노파크, 전남테크노파크, 전남정보문화산업진흥원, 전남바이오진흥원, 기업마당(광주·전남, 전국), K-Startup(광주·전남), IRIS(전국 R&amp;D)</p><p>기업마당의 전국 공고는 중앙부처 사업 중 마감일이 있거나 새해 사업인 것을 골라 싣습니다. 기술개발(R&amp;D)은 IRIS 공고로 봅니다.</p></div></footer>
 <div class="bar" id="bar" role="region" aria-label="선택한 공고" hidden><div class="wrap"><b id="picked" aria-live="polite"></b><button class="reset" id="onlyPicked"></button><button class="reset" id="clearPicked">선택 해제</button><button class="xls" id="xls">엑셀 다운로드</button></div></div>
 <script>window.GRANTS = {
-    "updated":  "2026-12-31 09:24",
+    "updated":  "2026-12-31 10:19",
     "items":  [
                   {
                       "id":  "gjtp-2281",
@@ -3434,6 +3441,1087 @@ dl{grid-column:1/-1}.body{display:contents}.head{min-width:0}.meta{margin-bottom
                                  ],
                       "target":  "",
                       "content":  "지역 의료수요 예측·재난 대응, 신약개발 플랫폼, 감염병 예방·치료 등 보건의료기술 연구개발. 과제별 마감이 달라 1월 29일부터 2월 25일까지 순차 마감"
+                  },
+                  {
+                      "id":  "biz-128582",
+                      "title":  "2027년 1차 수출지원기반활용사업 참여기업 모집 공고(중소벤처기업부 소관 수출성장패키지사업)",
+                      "org":  "중소벤처기업진흥공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128582",
+                      "posted":  "2026-12-29",
+                      "start":  "2026-12-30",
+                      "end":  "2027-01-15",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "중소기업(일반 수출기업, 글로벌 스케일업 500, 수출재도전 기업으로 구분 접수)",
+                      "content":  "수출바우처(수출성장패키지) 1차. 디자인 개발, 홍보·광고, 전시회 참가, 해외인증 등을 바우처 한도 안에서 선택해 이용"
+                  },
+                  {
+                      "id":  "biz-128558",
+                      "title":  "2027년 수출지원기반활용사업 참여기업 모집 공고(산업통상부 글로벌 수출스타)",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128558",
+                      "posted":  "2026-12-28",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-15",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "기업당 최대 2억원(매칭펀드)",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "해외 직접마케팅 수요가 있는 강소·중견기업(내수중견, 예비중견, 중견)",
+                      "content":  "수출바우처 계열 \u0027글로벌 수출스타\u0027. 해외전시, 고객행사, 인증 등 맞춤형 수출 마케팅, 수출전문위원 밀착 지원"
+                  },
+                  {
+                      "id":  "biz-128485",
+                      "title":  "2027년 수출지원기반활용사업 참여기업 모집 공고(산업통상부 소관 산업(패키지)바우처)",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128485",
+                      "posted":  "2026-12-21",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-08",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "발급한도 최대 2억원",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "첨단제조, K-소비재, 서비스·디지털, 기후·에너지 분야 중소·중견기업",
+                      "content":  "수출바우처(산업바우처). 국제운송, 디자인, 인증, 전시회, 특허 등 14대 메뉴에서 선택해 이용 후 정산"
+                  },
+                  {
+                      "id":  "biz-128484",
+                      "title":  "2027년 수출지원기반활용사업 참여기업 모집 공고(산업통상부 소관 긴급대응바우처 1차)",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128484",
+                      "posted":  "2026-12-21",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-08",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "발급한도 최대 1억 5,000만원",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "대미 수출 실적 보유기업 또는 EU·영국 통상 애로를 겪는 수출 중소·중견기업",
+                      "content":  "수출바우처(긴급대응바우처 1차). 국제운송, 디자인, 인증, 전시회, 특허 등 14대 메뉴에서 선택해 이용 후 정산"
+                  },
+                  {
+                      "id":  "biz-123926",
+                      "title":  "2026 디지털커머스 전문기관(소담스퀘어 in 전남) 지원사업 공고",
+                      "org":  "전남정보문화산업진흥원",
+                      "region":  "전남권",
+                      "area":  "전남",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123926",
+                      "posted":  "2026-07-03",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "소상공인",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "디지털 전환이 필요한 소상공인",
+                      "content":  "사진 촬영·상세페이지·SNS 숏폼 콘텐츠 제작, 라이브커머스 제작·송출, 남도장터 입점 및 기획전·할인 프로모션 지원"
+                  },
+                  {
+                      "id":  "biz-118556",
+                      "title":  "2026년 디지털커머스 전문기관(소담스퀘어 in 광주) 모집 공고",
+                      "org":  "한국중소벤처기업유통원",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118556",
+                      "posted":  "2026-02-13",
+                      "start":  "2026-02-09",
+                      "end":  "2026-12-31",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "소상공인",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "라이브·V커머스 제작, 디지털 콘텐츠 제작·홍보, 온라인 플랫폼 입점, 디지털 커머스 교육 지원"
+                  },
+                  {
+                      "id":  "biz-128605",
+                      "title":  "2027년 소상공인 고용보험료 지원사업 공고",
+                      "org":  "소상공인시장진흥공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128605",
+                      "posted":  "2026-12-30",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "소상공인",
+                                     "인력·교육"
+                                 ],
+                      "target":  "자영업자 고용보험에 가입한 소상공인",
+                      "content":  "납부한 고용보험료의 50~80%를 최대 5년간 환급"
+                  },
+                  {
+                      "id":  "biz-128602",
+                      "title":  "2027년 CIS AI시티 로드쇼(우즈베키스탄) 참가기업 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128602",
+                      "posted":  "2026-12-30",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "우즈베키스탄 AI 시장 진출에 관심 있는 AI시티 분야 기업",
+                      "content":  "CIS AI시티 로드쇼(우즈베키스탄) 상담회, 시장 설명회, 현장 시찰 참가 지원"
+                  },
+                  {
+                      "id":  "biz-128601",
+                      "title":  "2027년 CIS AI시티 로드쇼(카자흐스탄) 참가기업 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128601",
+                      "posted":  "2026-12-30",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "카자흐스탄 AI 시장 진출에 관심 있는 AI시티 분야 기업",
+                      "content":  "CIS AI시티 로드쇼(카자흐스탄) 상담회, 시장 설명회, 현장 시찰 참가 지원"
+                  },
+                  {
+                      "id":  "biz-128600",
+                      "title":  "2027년 후계농업경영인(일반형ㆍ청년창업형) 선정 공고",
+                      "org":  "농림축산식품부",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128600",
+                      "posted":  "2026-12-30",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-27",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "농림축산식품부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "농수산"
+                                 ],
+                      "target":  "18~49세(청년창업형 18~39세) 영농경력 10년 미만(청년창업형 3년 이하) 등 요건 충족자",
+                      "content":  "후계농업경영인(일반형·청년창업형) 선정"
+                  },
+                  {
+                      "id":  "biz-128599",
+                      "title":  "2027년 중소벤처기업부 소상공인 정책자금 융자사업 공고",
+                      "org":  "소상공인시장진흥공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599",
+                      "posted":  "2026-12-30",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "세부사업별 상이",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "기업당 운전자금 5억원 이내(융자)",
+                      "term":  "",
+                      "fields":  [
+                                     "자금·투자",
+                                     "소상공인"
+                                 ],
+                      "target":  "소상공인",
+                      "content":  "2027년 소상공인 정책자금. 성장촉진, 경영안정(신용취약·재도전·대환), 위기대응 자금 융자 및 이차보전"
+                  },
+                  {
+                      "id":  "biz-128591",
+                      "title":  "2027년 베트남 수출도약 ON 화상상담회 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128591",
+                      "posted":  "2026-12-30",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-10",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "화장품, 식품, 생활잡화 등 내수·수출초보기업(영문 홈페이지 또는 영문 소개자료 보유)",
+                      "content":  "베트남 바이어 발굴·매칭, 화상상담 주선, 통역 지원"
+                  },
+                  {
+                      "id":  "biz-128583",
+                      "title":  "2027년 글로벌 강소기업 1,000+ 프로젝트 참여기업 모집 공고",
+                      "org":  "중소벤처기업진흥공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128583",
+                      "posted":  "2026-12-29",
+                      "start":  "2026-12-30",
+                      "end":  "2027-01-15",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "2026년 수출실적 10만달러 이상 중소기업(유망·성장·강소·강소+ 단계)",
+                      "content":  "글로벌 강소기업 1,000+ 지정. 수출·금융·R\u0026D 등 지원사업 우대"
+                  },
+                  {
+                      "id":  "biz-128581",
+                      "title":  "2027년 K-수출스타 500 참여기업 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128581",
+                      "posted":  "2026-12-29",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-15",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "기업당 최대 8억원(매칭펀드)",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "연간 수출 1천만달러 진입·안착을 목표로 하는 유망 수출 중소·중견기업",
+                      "content":  "K-수출스타 500. 프리미엄 마케팅, 수출금융, 인증·지식재산권, 기술컨설팅 지원"
+                  },
+                  {
+                      "id":  "biz-128580",
+                      "title":  "2027년 청년 AI 첫 일자리 경력지원 사업 참여기업 모집 공고",
+                      "org":  "한국산업인력공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128580",
+                      "posted":  "2026-12-29",
+                      "start":  "2027-01-06",
+                      "end":  "2027-01-21",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "고용노동부",
+                      "budget":  "청년 1인당 월 최대 235만원",
+                      "term":  "",
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "AI 직무·프로젝트를 제공하고 유형별 규모 요건과 근로조건을 갖춘 기업",
+                      "content":  "청년 AI 첫 일자리 경력지원. 참여청년 최저임금 수준 지원금 및 멘토수당"
+                  },
+                  {
+                      "id":  "biz-128575",
+                      "title":  "2027년 패션코드 F/W 참가브랜드 모집 공고",
+                      "org":  "한국패션디자이너연합회",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128575",
+                      "posted":  "2026-12-29",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-15",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "문화체육관광부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "국내 의류·패션잡화 디자이너 브랜드",
+                      "content":  "패션코드 F/W 수주회 부스, 패션쇼, 프레젠테이션쇼 참가 지원"
+                  },
+                  {
+                      "id":  "biz-128573",
+                      "title":  "2027년 연안선박 현대화 이차보전사업 공고",
+                      "org":  "한국해운조합",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128573",
+                      "posted":  "2026-12-29",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-13",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "해양수산부",
+                      "budget":  "척당 대출액 200억원 이내 기준",
+                      "term":  "",
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "2027년 신규 건조 계약 예정인 연안선박 등(여객선, 화물선, 유조선)",
+                      "content":  "노후 연안선박 현대화 대출금리 중 2.5% 이내 지원(총사업비 80% 이내 대출)"
+                  },
+                  {
+                      "id":  "biz-128568",
+                      "title":  "2027년 중소벤처기업부 소상공인 지원사업 통합 공고",
+                      "org":  "소상공인시장진흥공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128568",
+                      "posted":  "2026-12-29",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "추후 공지",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "소상공인"
+                                 ],
+                      "target":  "예비창업자, 소상공인, 소공인, 폐업 소상공인",
+                      "content":  "2027년 소상공인 지원사업 통합 안내. 기업가형 육성, 성장 지원, 디지털 역량강화, 경영부담 완화, 재기 지원 등"
+                  },
+                  {
+                      "id":  "biz-128567",
+                      "title":  "2027년 말레이시아 쿠알라룸푸르 의료기기 전시회 (WHX Kuala Lumpur 2027) 한국관 참가기업 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128567",
+                      "posted":  "2026-12-29",
+                      "start":  "2026-12-28",
+                      "end":  "2027-01-18",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "의료기기 기업",
+                      "content":  "말레이시아 쿠알라룸푸르 의료기기 전시회 한국관. 부스 임차료·장치비 70% 이내, 운송비 1CBM 편도 지원"
+                  },
+                  {
+                      "id":  "biz-128565",
+                      "title":  "2027년 녹색기술 해외 현지실증 지원사업 신규과제 모집 공고(자유공모)",
+                      "org":  "한국환경산업기술원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128565",
+                      "posted":  "2026-12-29",
+                      "start":  "2027-01-11",
+                      "end":  "2027-01-29",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "기후에너지환경부",
+                      "budget":  "과제당 최대 5억원",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출",
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "녹색기술을 보유하고 해외 진출을 희망하는 중소·중견기업",
+                      "content":  "해외 현지조사, 파일럿 설계·제작, 현지 운반·설치·운영, 현지 활동비 지원"
+                  },
+                  {
+                      "id":  "biz-128555",
+                      "title":  "2027년 현장실습 훈련(시니어인턴십) 세대통합형 참여기업 모집 공고(아이피시)",
+                      "org":  "한국노인인력개발원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128555",
+                      "posted":  "2026-12-28",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "gov":  "보건복지부",
+                      "budget":  "1인당 300만원",
+                      "term":  "",
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "60세 이상 숙련기술 보유자를 청년 멘토로 6개월 이상 고용하는 기업",
+                      "content":  "시니어인턴십 세대통합형 채용지원금(일시금)"
+                  },
+                  {
+                      "id":  "biz-128536",
+                      "title":  "2027년 카자흐스탄 알마티 뷰티 전시회(Central Asia Beauty Expo 2027) 한국관 참가기업 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128536",
+                      "posted":  "2026-12-24",
+                      "start":  "2026-12-23",
+                      "end":  "2027-01-12",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "화장품, 헤어, 네일, 피부미용·에스테틱 장비 등 뷰티 기업",
+                      "content":  "카자흐스탄 알마티 뷰티 전시회 한국관. 부스 임차료·장치비·등록비 70% 이내, 운송비 1CBM 편도 지원"
+                  },
+                  {
+                      "id":  "biz-128535",
+                      "title":  "2027년 대ㆍ중소기업 안전보건 상생협력사업 수정 공고",
+                      "org":  "한국산업안전보건공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128535",
+                      "posted":  "2026-12-24",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-06",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "고용노동부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "컨설팅"
+                                 ],
+                      "target":  "협력업체 등과 안전보건 상생협력사업을 하려는 100인 이상 모기업",
+                      "content":  "협력업체 산업재해 예방, 안전보건관리 수준 향상 활동 비용 및 기술지원"
+                  },
+                  {
+                      "id":  "biz-128534",
+                      "title":  "2027년 미국 휴스턴 해양플랜트 판로확대 수출컨소시엄(OTC 2027) 한국관 참가기업 모집 공고",
+                      "org":  "한국조선해양기자재공업협동조합",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128534",
+                      "posted":  "2026-12-24",
+                      "start":  "2026-12-23",
+                      "end":  "2027-01-04",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "미국 휴스턴 해양플랜트 박람회(OTC) 참가 희망 기업",
+                      "content":  "부스 임차비·장치비 70%, 편도운송료 100%, 통역비 50%, 사후 바이어 초청 지원"
+                  },
+                  {
+                      "id":  "biz-128530",
+                      "title":  "2027년 독일 디지털헬스케어 전시회(DMEA 2027) 수출컨소시엄 한국관 참가기업 모집 연장 공고",
+                      "org":  "대구경북첨단의료산업진흥재단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128530",
+                      "posted":  "2026-12-24",
+                      "start":  "2026-12-10",
+                      "end":  "2027-01-04",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "디지털헬스케어 제품·솔루션 보유 중소기업",
+                      "content":  "독일 DMEA 한국관. 부스 임차료·등록비·장치비 70%, 운송비, 바이어 매칭·통역 지원"
+                  },
+                  {
+                      "id":  "biz-128529",
+                      "title":  "2027년 중앙부처 및 지방정부 창업지원사업 통합 공고",
+                      "org":  "창업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128529",
+                      "posted":  "2026-12-24",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "추후 공지",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "창업·입주"
+                                 ],
+                      "target":  "창업자, 예비창업자, 스타트업 등",
+                      "content":  "2027년 중앙부처·지방정부 창업지원사업 통합 안내. 융자·보증, 사업화, R\u0026D, 공간·보육, 글로벌 등"
+                  },
+                  {
+                      "id":  "biz-128514",
+                      "title":  "2027년 공예청년 인턴십 지원사업 참여기관 모집 공고",
+                      "org":  "한국공예디자인문화진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128514",
+                      "posted":  "2026-12-23",
+                      "start":  "2026-12-22",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "문화체육관광부",
+                      "budget":  "인턴 1인당 월 132만원",
+                      "term":  "",
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "청년인턴 채용을 희망하는 공예분야 기관·기업·공방·단체",
+                      "content":  "공예청년 인턴십 인건비, 세무·노무 상담 지원"
+                  },
+                  {
+                      "id":  "biz-128512",
+                      "title":  "2027년 중소기업 정책자금 융자계획 공고",
+                      "org":  "중소벤처기업진흥공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128512",
+                      "posted":  "2026-12-23",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "중소기업(자금별 신청대상 다름)",
+                      "content":  "2027년 중소기업 정책자금. 창업기업, 성장기업, 재도약, 긴급경영안정·공급망 자금 융자 및 이차보전"
+                  },
+                  {
+                      "id":  "biz-128511",
+                      "title":  "2027년 현장실습 훈련(시니어 인턴십) 지원사업 참여 기업 모집 공고(차오름)",
+                      "org":  "한국노인인력개발원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128511",
+                      "posted":  "2026-12-23",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "gov":  "보건복지부",
+                      "budget":  "1인당 최대 450만원",
+                      "term":  "",
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "60세 이상을 고용할 의사가 있는 4대보험 가입 사업장",
+                      "content":  "시니어 인턴십. 인턴지원금, 채용지원금, 장기취업 유지 지원"
+                  },
+                  {
+                      "id":  "biz-128505",
+                      "title":  "2027년 미국암연구학회(AACR) 연례회의 한국관 참가 기업 모집 공고",
+                      "org":  "한국보건산업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128505",
+                      "posted":  "2026-12-22",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-07",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "보건복지부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "항암 분야 파이프라인·개발 역량을 보유한 제약바이오 법인",
+                      "content":  "미국암연구학회(AACR) 한국관 공동부스, 출입패스, 홍보·네트워킹 지원"
+                  },
+                  {
+                      "id":  "biz-128496",
+                      "title":  "2027년 미래내일 일경험(인턴형) 참여기업 모집 공고",
+                      "org":  "한국경영혁신중소기업협회",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128496",
+                      "posted":  "2026-12-22",
+                      "start":  "2027-01-04",
+                      "end":  "2027-06-30",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "고용노동부",
+                      "budget":  "청년 1인당 인건비 최대 375만원, 기업 50만원, 멘토 37만 5,000원",
+                      "term":  "",
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "고용보험 피보험자 20인 이상 기업(경영·사무, 광고·마케팅, IT 직무)",
+                      "content":  "미래내일 일경험(인턴형). 청년 인건비, 기업 지원금, 멘토비 지원(주 25시간, 10주)"
+                  },
+                  {
+                      "id":  "biz-128494",
+                      "title":  "2027년 독일 뒤셀도르프 뷰티 전시회 한국관 참가기업 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128494",
+                      "posted":  "2026-12-22",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-08",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "스킨케어, 네일, 스파, 미용기기 등 뷰티 기업",
+                      "content":  "독일 뒤셀도르프 뷰티 전시회 한국관. 부스 임차료·장치비 50~70% 이내, 운송비 1CBM 편도 지원"
+                  },
+                  {
+                      "id":  "biz-128487",
+                      "title":  "2027년 친환경 냉매사용기기 교체 지원사업 공고",
+                      "org":  "한국환경공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128487",
+                      "posted":  "2026-12-21",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "기후에너지환경부",
+                      "budget":  "기기별 최대 10억원, 업체별 최대 30억원 이하",
+                      "term":  "",
+                      "fields":  [
+                                     "자금·투자"
+                                 ],
+                      "target":  "10RT 이상 냉장설비 또는 냉동기를 운영하는 중견·중소기업 사업장",
+                      "content":  "친환경 냉매 사용기기 구입비, 설계비, 설치공사비 등 지원(중소 70%, 중견 50%)"
+                  },
+                  {
+                      "id":  "biz-128482",
+                      "title":  "2026년 문화기술 활용 콘텐츠고도화ㆍ실증지원 사업(지정ㆍ고도화) 공고(아시아문화기술실증센터 운영기반구축)",
+                      "org":  "광주정보문화산업진흥원",
+                      "region":  "광주권",
+                      "area":  "광주",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128482",
+                      "posted":  "2026-12-21",
+                      "start":  "2026-12-11",
+                      "end":  "2027-01-04",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "문화체육관광부",
+                      "budget":  "지정 기업당 2억원, 고도화 기업당 1억 1,000만원",
+                      "term":  "",
+                      "fields":  [
+                                     "콘텐츠"
+                                 ],
+                      "target":  "(구)광주 소재 실감콘텐츠·방송영상·문화콘텐츠 제작 법인(컨소시엄 가능)",
+                      "content":  "AI활용 콘텐츠, 버추얼프로덕션 기반 콘텐츠 제작 및 GCC 스튜디오·실증 인프라 지원"
+                  },
+                  {
+                      "id":  "biz-128477",
+                      "title":  "2027년 대ㆍ중소기업 안전보건 상생협력사업(건설업) 공고",
+                      "org":  "한국산업안전보건공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128477",
+                      "posted":  "2026-12-21",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-06",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "고용노동부",
+                      "budget":  "협력업체 1개사당 최대 2,000만원, 상생협의체당 최대 5억원",
+                      "term":  "",
+                      "fields":  [
+                                     "컨설팅"
+                                 ],
+                      "target":  "공사금액 50억원 이상 건설현장을 시공 중인 종합건설업체",
+                      "content":  "원·하청 안전보건 상생협의체 운영, 협력업체 안전코칭 등 지원"
+                  },
+                  {
+                      "id":  "biz-128475",
+                      "title":  "2027년 이집트 카이로 뷰티 전시회(Egy Beauty Africa 2027) 한국관 참가기업 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128475",
+                      "posted":  "2026-12-21",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-06",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "미용용품, 화장품, 헤어, 네일 등 뷰티 기업",
+                      "content":  "이집트 카이로 뷰티 전시회 한국관. 부스 임차료·장치비 50~70% 이내, 운송비 1CBM 편도 지원"
+                  },
+                  {
+                      "id":  "biz-128474",
+                      "title":  "2027년 이탈리아 볼로냐 반려동물용품 전시회(ZOOMARK) 한국관 참가기업 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128474",
+                      "posted":  "2026-12-21",
+                      "start":  "2026-12-21",
+                      "end":  "2027-01-08",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "반려동물 식품·용품 기업",
+                      "content":  "이탈리아 볼로냐 ZOOMARK 한국관. 부스 임차료·장치비 70% 이내, 운송비 1CBM 편도 지원"
+                  },
+                  {
+                      "id":  "biz-128463",
+                      "title":  "2027년 벤처나라제품 지정 신청 공고",
+                      "org":  "조달청",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128463",
+                      "posted":  "2026-12-18",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "차수별 상이",
+                      "gone":  false,
+                      "gov":  "조달청",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "인증·시험",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "벤처기업, 7년 이내 창업기업, 대표자 39세 이하 청년기업, 사회적기업 등",
+                      "content":  "조달청 벤처나라 제품 지정. 지정증서·인증마크, 홍보 카탈로그 제작·배포, 온오프라인 홍보, 상품 동영상 지원"
+                  },
+                  {
+                      "id":  "biz-128452",
+                      "title":  "2027년 중국 반려동물산업 수출컨소시엄(광저우 CIPS 전시회) 참가기업 모집 공고",
+                      "org":  "한국펫산업수출협회",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128452",
+                      "posted":  "2026-12-18",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "모집 완료시까지",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "반려동물 식품·용품 제조·수출기업",
+                      "content":  "중국 광저우 CIPS 전시회. 부스 임차료·장치비 70%, 사전마케팅 70%, 운송비 1CBM 편도 100% 지원"
+                  },
+                  {
+                      "id":  "biz-128425",
+                      "title":  "2027년 우수조달공동상표 물품 지정계획 공고",
+                      "org":  "조달청",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128425",
+                      "posted":  "2026-12-16",
+                      "start":  "2027-01-04",
+                      "end":  "2027-09-17",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "조달청",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "인증·시험",
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "조달사업법상 우수조달공동상표 지정 요건에 해당하는 제품",
+                      "content":  "조달청 우수조달공동상표 물품 지정"
+                  },
+                  {
+                      "id":  "biz-128423",
+                      "title":  "2027년 기업훈련 탄력운영제 참여기업 모집 공고",
+                      "org":  "한국산업인력공단",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128423",
+                      "posted":  "2026-12-16",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "예산 소진시까지",
+                      "gone":  false,
+                      "gov":  "고용노동부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "고용보험에 가입하고 자체훈련 수요가 있는 기업",
+                      "content":  "기업훈련 탄력운영제 훈련비 지원(신기술 훈련은 기준단가의 300%까지)"
+                  },
+                  {
+                      "id":  "biz-128419",
+                      "title":  "2027년 스마트팜 컨소시엄 해외 수주지원사업 참가기업 모집 공고",
+                      "org":  "대한무역투자진흥공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128419",
+                      "posted":  "2026-12-16",
+                      "start":  "2026-12-14",
+                      "end":  "2027-02-05",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "농림축산식품부",
+                      "budget":  "컨소시엄별 최대 1억원",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출",
+                                     "농수산"
+                                 ],
+                      "target":  "2개사 이상으로 구성된 스마트팜 분야 컨소시엄",
+                      "content":  "해외무역관을 통한 스마트팜 수주 활동, 시장조사, 현지화, 네트워킹, 홍보 지원"
+                  },
+                  {
+                      "id":  "biz-128411",
+                      "title":  "2027년 1분기(56차) 사업재편지원사업 참여기업 모집 공고",
+                      "org":  "한국경영혁신중소기업협회",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128411",
+                      "posted":  "2026-12-16",
+                      "start":  "2026-12-15",
+                      "end":  "2027-01-14",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "산업통상부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "컨설팅",
+                                     "자금·투자"
+                                 ],
+                      "target":  "구조변경과 사업혁신을 함께 준비하는 업력 4년 이상 중소·중견기업(법인)",
+                      "content":  "사업재편 전용자금, 정부 R\u0026D, 세제, 고용안정, 규제특례, 컨설팅 등 맞춤형 지원"
+                  },
+                  {
+                      "id":  "biz-128370",
+                      "title":  "2027년 공동영농 확산지원 사업자 모집 공고",
+                      "org":  "농림축산식품부",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128370",
+                      "posted":  "2026-12-14",
+                      "start":  "2026-12-31",
+                      "end":  "2027-01-14",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "농림축산식품부",
+                      "budget":  "사업대상자별 30억원(1년차 12억, 2년차 18억, 차등 지원)",
+                      "term":  "",
+                      "fields":  [
+                                     "농수산"
+                                 ],
+                      "target":  "공동영농 요건을 갖춘 농업법인(50ha, 지역특화형 20ha 이상) 또는 농협(100ha 이상)",
+                      "content":  "공동영농을 위한 시설·장비, 기반정비, 교육·컨설팅 지원"
+                  },
+                  {
+                      "id":  "biz-128357",
+                      "title":  "KT알파 쇼핑과 함께하는 가치ㆍ같이 방송 참여기업 모집 공고",
+                      "org":  "한국사회적기업진흥원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128357",
+                      "posted":  "2026-12-11",
+                      "start":  "2026-12-08",
+                      "end":  "2027-01-29",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "고용노동부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "홈쇼핑에 적합한 상품을 생산하는 (예비)사회적기업(해당 방송 경험 없는 기업)",
+                      "content":  "KT알파 쇼핑 방송 최소 1회 송출, 수수료 우대"
+                  },
+                  {
+                      "id":  "biz-128350",
+                      "title":  "2027년 ICT 학점연계 프로젝트 인턴십 사업 공고",
+                      "org":  "정보통신기획평가원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128350",
+                      "posted":  "2026-12-11",
+                      "start":  "2026-12-11",
+                      "end":  "2027-06-02",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "과학기술정보통신부",
+                      "budget":  "실습생 1인당 월 120만원",
+                      "term":  "",
+                      "fields":  [
+                                     "인력·교육"
+                                 ],
+                      "target":  "ICT 직무를 부여하고 실습생을 지도할 수 있는 기업·기관·단체",
+                      "content":  "ICT 학점연계 인턴십 운영 지원금(실습생 수당, 전담인력, 산재보험 등)"
+                  },
+                  {
+                      "id":  "biz-128349",
+                      "title":  "2027년 중소기업 수출지원사업 통합공고",
+                      "org":  "중소벤처기업부",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128349",
+                      "posted":  "2026-12-11",
+                      "start":  "",
+                      "end":  "",
+                      "period":  "세부사업별 상이",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "글로벌시장 진출을 희망하는 중소기업, 창업기업, 소상공인",
+                      "content":  "2027년 수출지원사업 통합 안내. 수출바우처, 수출컨소시엄, 온라인 수출, 해외규제 대응, 수출기업 융자 등"
+                  },
+                  {
+                      "id":  "biz-128332",
+                      "title":  "2027년 중국 광저우 세라믹 공급망 체인 수출컨소시엄 참여기업 모집 공고",
+                      "org":  "대한도자기타일공업협동조합",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128332",
+                      "posted":  "2026-12-10",
+                      "start":  "2027-01-04",
+                      "end":  "2027-02-26",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "세라믹, 첨단소재, 방열 관련 소재·부품·장비 중소기업",
+                      "content":  "중국 광저우 수출컨소시엄. 부스 임차·장치비 70%, 사전 마케팅·해외 홍보물·운송료 100% 등 지원"
+                  },
+                  {
+                      "id":  "biz-128328",
+                      "title":  "2027년 상반기 우수 상용품 시범사용 제안제품 신청 공고",
+                      "org":  "한국조달연구원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128328",
+                      "posted":  "2026-12-10",
+                      "start":  "2026-12-07",
+                      "end":  "2027-01-22",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "국방부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "사업화·시제품"
+                                 ],
+                      "target":  "군수예산으로 조달 가능한 물자·장비류 업체(차량, 전원·동력장치, 피복·장구류 등)",
+                      "content":  "우수 상용품 시범사용 참여 시 시험비용 할인, 기술 컨설팅, 최종 적합제품은 조달청 전용몰 등록 지원"
+                  },
+                  {
+                      "id":  "biz-128286",
+                      "title":  "2027년 농산업 단체참가 해외박람회ㆍ시장개척단 참가기업 모집 공고",
+                      "org":  "한국농어촌공사",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128286",
+                      "posted":  "2026-12-08",
+                      "start":  "2026-12-01",
+                      "end":  "2027-01-14",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "농림축산식품부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출",
+                                     "농수산"
+                                 ],
+                      "target":  "농기계, 비료, 농약, 종자 등 농기자재 수출(예정) 업체",
+                      "content":  "해외 박람회 부스 비용, 시장개척단 항공권 및 현지 프로그램 지원"
+                  },
+                  {
+                      "id":  "biz-125997",
+                      "title":  "2026년 중소기업제품 전용판매장(면세장) 참여기업 모집 공고",
+                      "org":  "한국중소벤처기업유통원",
+                      "region":  "전국",
+                      "area":  "전국",
+                      "url":  "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000125997",
+                      "posted":  "2026-09-01",
+                      "start":  "2026-09-01",
+                      "end":  "2027-06-30",
+                      "period":  "",
+                      "gone":  false,
+                      "gov":  "중소벤처기업부",
+                      "budget":  "",
+                      "term":  "",
+                      "fields":  [
+                                     "마케팅·수출"
+                                 ],
+                      "target":  "면세점에서 판매 가능한 소비재를 생산하는 중소기업·소상공인",
+                      "content":  "인천공항 중소기업제품 전용면세점 입점, 홍보·마케팅, 판매 공간·인력 지원"
                   }
               ]
 };</script>
@@ -3448,20 +4536,22 @@ const DATA = G.items.map(r => { const left = r.end ? Math.round((date(r.end)-tod
 // 선택한 공고는 필터를 바꾸거나 페이지를 다시 열어도 유지한다
 const PICK = new Set(); let onlyPicked = false;
 try { JSON.parse(localStorage.getItem("picked") || "[]").forEach(id => DATA.some(r => r.id === id) && PICK.add(id)); } catch {}
-const INIT = {q:"", org:"", region:"", status:"open", field:"", day:""};
+const INIT = {scope:"local", q:"", org:"", region:"", status:"open", field:"", day:""};
 let S = {...INIT}, sort = "end", mode = "end", shown = [];
 const first = () => new Date(today.getFullYear(), today.getMonth(), 1), MONTH = {posted:first(), end:first()};
 
 // 달력과 목록이 같은 조건을 쓰도록 필터는 한 곳에만 둔다. 날짜를 고르면 접수 상태와 상관없이 그날 공고를 모두 보여 준다.
-const base = r => onlyPicked ? PICK.has(r.id) : (!S.region || r.region === S.region) && (!S.org || r.org === S.org) && (!S.field || r.fields.includes(S.field)) && S.q.toLowerCase().split(/\s+/).every(w => r.hay.includes(w));
+const NAME = {local:"광주·전남", nation:"전국"}, scopeOf = r => r.region === "전국" ? "nation" : "local";
+const base = (r, scope=S.scope) => onlyPicked ? PICK.has(r.id) : scopeOf(r) === scope && (!S.region || r.region === S.region) && (!S.org || r.org === S.org) && (!S.field || r.fields.includes(S.field)) && S.q.toLowerCase().split(/\s+/).every(w => r.hay.includes(w));
 const inState = r => onlyPicked || S.status === "all" || (S.status === "new" ? r.isNew : r.open === (S.status === "open"));
 const match = r => base(r) && (S.day ? r[mode] === S.day : inState(r));
 const buttons = (id, opts, cur) => { $(id).innerHTML = opts.map(([v,l]) => `<button ${id==="fields"?'class="chip" ':""}data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}</button>`).join(""); };
-const FIELDS = [...new Set(DATA.flatMap(r => r.fields))].map(f => [f, DATA.filter(r => r.fields.includes(f)).length]).sort((a,b) => b[1]-a[1]).map(x => [x[0],x[0]]);
+const fieldsOf = scope => { const n = {}; DATA.filter(r => scopeOf(r) === scope).forEach(r => r.fields.forEach(f => n[f] = (n[f]||0)+1)); return Object.keys(n).sort((a,b) => n[b]-n[a]).map(f => [f,f]); };
+function orgs(){ $("org").length = 1; [...new Set(DATA.filter(r => scopeOf(r) === S.scope).map(r => r.org))].sort((a,b) => a.localeCompare(b,"ko")).forEach(o => $("org").add(new Option(o,o))); }
 
 function drawCal(box){
   const m = box.dataset.mode, mo = MONTH[m], y = mo.getFullYear(), mm = mo.getMonth(), word = m === "end" ? "마감" : "신규", n = {};
-  DATA.filter(base).forEach(r => { if (r[m]) n[r[m]] = (n[r[m]]||0)+1; });
+  DATA.filter(r => base(r)).forEach(r => { if (r[m]) n[r[m]] = (n[r[m]]||0)+1; });
   let h = [...WD].map(d => `<div class="dow">${d}</div>`).join("") + "<span></span>".repeat(mo.getDay());
   for (let i=1, last=new Date(y, mm+1, 0).getDate(); i<=last; i++){ const d = new Date(y, mm, i), k = key(d), c = n[k]||0, on = mode === m && S.day === k;
     h += `<button class="day${+d===+today?" today":""}${m==="end"&&d<today?" past":""}" data-k="${k}" aria-pressed="${on}" ${c||on?"":"disabled"} aria-label="${mm+1}월 ${i}일 ${word} ${c}건">${i}${c?`<i>${c}</i>`:""}</button>`; }
@@ -3487,7 +4577,10 @@ function list(){
   rows.sort((a,b) => sort === "posted" ? b.posted.localeCompare(a.posted) : (b.open-a.open) || (a.open ? (a.end||far).localeCompare(b.end||far) : b.end.localeCompare(a.end)) || b.posted.localeCompare(a.posted));
   const dl = S.day && date(S.day);
   $("count").textContent = (onlyPicked ? "선택한 공고" : dl ? `${dl.getMonth()+1}월 ${dl.getDate()}일 ${mode==="end"?"마감":"신규"}` : {new:"신규",open:"접수 중",closed:"마감",all:"전체"}[S.status]) + ` ${rows.length}건`;
-  $("reset").hidden = Object.keys(INIT).every(k => S[k] === INIT[k]);
+  $("reset").hidden = Object.keys(INIT).every(k => k === "scope" || S[k] === INIT[k]);
+  // 검색어가 다른 쪽에도 있으면 알려 준다
+  const other = S.scope === "local" ? "nation" : "local", o = !S.q || onlyPicked || S.day ? 0 : DATA.filter(r => scopeOf(r) === other && inState(r) && S.q.toLowerCase().split(/\s+/).every(w => r.hay.includes(w))).length;
+  $("also").hidden = !o; $("also").textContent = `${NAME[other]} 공고에도 ‘${S.q}’ 검색 결과가 ${o}건 있습니다. 보러 가기 ›`;
   shown = rows; bar();
   $("list").innerHTML = rows.map(item).join("") || `<div class="empty">조건에 맞는 공고가 없습니다. 검색어나 필터를 바꿔 보세요.</div>`;
 }
@@ -3546,14 +4639,18 @@ function download(){
   a.href = url; a.download = `지원사업_선택공고_${key(today).replaceAll("-","")}.xlsx`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 function render(){
-  buttons("region", [["","전체 지역"],["광주권","광주권"],["전남권","전남권"],["공통","공통"],["전국","전국"]], S.region);
+  buttons("region", [["","전체 지역"],["광주권","광주권"],["전남권","전남권"],["공통","공통"]], S.region); $("region").hidden = S.scope === "nation";
+  $("scope").innerHTML = Object.keys(NAME).map(v => `<button data-v="${v}" aria-pressed="${!onlyPicked && v===S.scope}">${NAME[v]}<small>${DATA.filter(r => r.open && scopeOf(r) === v).length}건</small></button>`).join("");
   buttons("status", [["new","신규"],["open","접수 중"],["all","전체"],["closed","마감"]], S.day || onlyPicked ? null : S.status);
-  buttons("fields", [["","전체 분야"],...FIELDS], S.field);
+  buttons("fields", [["","전체 분야"],...fieldsOf(S.scope)], S.field);
   calendar(); list();
 }
 const pick = (id, k) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S[k] = b.dataset.v; if (k === "status") S.day = ""; onlyPicked = false; const x = $(id).scrollLeft; render(); $(id).scrollLeft = x; [...$(id).children].find(c => c.dataset.v === S[k]).focus({preventScroll:true}); });
 pick("region","region"); pick("status","status"); pick("fields","field");
-[...new Set(DATA.map(r => r.org))].sort((a,b) => a.localeCompare(b,"ko")).forEach(o => $("org").add(new Option(o,o)));
+orgs();
+function setScope(v){ onlyPicked = false; S = {...INIT, scope:v, q:S.q, status:S.status}; orgs(); render(); }
+$("scope").onclick = e => { const b = e.target.closest("button"); if (b) { setScope(b.dataset.v); $("scope").querySelector(`[data-v=${S.scope}]`).focus({preventScroll:true}); } };
+$("also").onclick = () => { setScope(S.scope === "local" ? "nation" : "local"); $("countRow").scrollIntoView({block:"center"}); };
 $("org").onchange = e => { S.org = e.target.value; onlyPicked = false; render(); };
 $("sort").onchange = e => { sort = e.target.value; list(); };
 $("q").oninput = e => { S.q = e.target.value.trim(); onlyPicked = false; render(); };
@@ -3563,14 +4660,14 @@ $("cals").addEventListener("click", e => {
   if (nav) { const step = +nav.dataset.step; MONTH[m] = new Date(MONTH[m].getFullYear(), MONTH[m].getMonth()+step, 1); drawCal(box); box.querySelector(`[data-step="${step}"]`).focus(); }
   if (b) { const k = b.dataset.k, off = mode === m && S.day === k; mode = m; S.day = off ? "" : k; render(); box.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true}); if (!off && innerWidth <= 860) $("countRow").scrollIntoView({block:"start"}); }
 });
-$("reset").onclick = () => { onlyPicked = false; S = {...INIT}; $("q").value = ""; $("org").value = ""; render(); };
+$("reset").onclick = () => { onlyPicked = false; S = {...INIT, scope:S.scope}; $("q").value = ""; $("org").value = ""; render(); };
 $("list").addEventListener("change", e => { const id = e.target.dataset.id; if (!id) return; e.target.checked ? PICK.add(id) : PICK.delete(id); if (onlyPicked && !PICK.size) { onlyPicked = false; render(); } else bar(); });
 $("pickAll").onclick = () => { const all = shown.every(r => PICK.has(r.id)); shown.forEach(r => all ? PICK.delete(r.id) : PICK.add(r.id)); list(); };
 $("onlyPicked").onclick = () => { onlyPicked = !onlyPicked; S.day = ""; render(); $("countRow").scrollIntoView({block:"center"}); };
 $("clearPicked").onclick = () => { PICK.clear(); onlyPicked = false; render(); };
 $("xls").onclick = download;
 const op = DATA.filter(r => r.open), soon = op.filter(r => r.left !== null && r.left <= 7).length;
-$("lead").textContent = `지금 접수 중인 공고 ${op.length}건, 그중 ${soon}건이 7일 안에 마감됩니다.`;
+$("lead").textContent = `지금 접수 중인 공고는 광주·전남 ${op.filter(r => scopeOf(r) === "local").length}건, 전국 ${op.filter(r => scopeOf(r) === "nation").length}건입니다. 이 중 ${soon}건이 7일 안에 마감됩니다.`;
 $("updated").textContent = `공고 수집: ${G.updated}`;
 render();
 </script>
